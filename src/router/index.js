@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router';
+﻿import { createRouter, createWebHistory } from 'vue-router';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 import DashboardPage from '@/pages/DashboardPage.vue';
 import MaterialsPage from '@/pages/MaterialsPage.vue';
@@ -6,18 +6,11 @@ import PracticePage from '@/pages/PracticePage.vue';
 import ForumPage from '@/pages/ForumPage.vue';
 import ProfileNotesPage from '@/pages/ProfileNotesPage.vue';
 import PublicLandingPage from '@/pages/PublicLandingPage.vue';
+import LoginView from '@/pages/LoginView.vue';
 
 const routes = [
-  {
-    path: '/',
-    redirect: '/dashboard'
-  },
-  {
-    path: '/publik',
-    name: 'PublicLanding',
-    component: PublicLandingPage,
-    meta: { title: 'EDUCA — Halaman Publik' }
-  },
+  { path: '/', name: 'PublicLanding', component: PublicLandingPage, meta: { title: 'EDUCA - Teman Belajar' } },
+  { path: '/login', name: 'Login', component: LoginView, meta: { title: 'Masuk - EDUCA' } },
   {
     path: '/',
     component: DashboardLayout,
@@ -26,31 +19,31 @@ const routes = [
         path: 'dashboard',
         name: 'Dashboard',
         component: DashboardPage,
-        meta: { title: 'Dashboard Siswa — EDUCA' }
+        meta: { title: 'Dashboard Siswa â€” EDUCA' }
       },
       {
         path: 'materi',
         name: 'Materials',
         component: MaterialsPage,
-        meta: { title: 'Pustaka Materi — EDUCA' }
+        meta: { title: 'Pustaka Materi â€” EDUCA' }
       },
       {
         path: 'latihan',
         name: 'Practice',
         component: PracticePage,
-        meta: { title: 'Latihan Soal — EDUCA' }
+        meta: { title: 'Latihan Soal â€” EDUCA' }
       },
       {
         path: 'forum',
         name: 'Forum',
         component: ForumPage,
-        meta: { title: 'Forum Diskusi — EDUCA' }
+        meta: { title: 'Forum Diskusi â€” EDUCA' }
       },
       {
         path: 'profil',
         name: 'Profile',
         component: ProfileNotesPage,
-        meta: { title: 'Profil & Catatan — EDUCA' }
+        meta: { title: 'Profil & Catatan â€” EDUCA' }
       }
     ]
   },
@@ -72,3 +65,4 @@ router.afterEach((to) => {
 });
 
 export default router;
+
