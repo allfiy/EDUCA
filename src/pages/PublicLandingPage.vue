@@ -1,68 +1,112 @@
 <template>
   <div class="landing-page">
     <header class="landing-nav">
-      <div class="landing-nav-inner">
-        <div class="landing-brand">
-          <div class="brand-badge">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M6 11.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V11.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <span>EDUCA</span>
-        </div>
+      <RouterLink to="/" class="brand">
+        <span class="brand-icon">
+          <GraduationCap :size="21" />
+        </span>
+        EDUCA
+      </RouterLink>
 
-        <div class="landing-actions">
-          <button type="button" class="btn btn-ghost btn-sm" @click="store.toggleTheme()">
-            <Sun v-if="isDark" :size="16" />
-            <Moon v-else :size="16" />
-            {{ isDark ? 'Mode Terang' : 'Mode Gelap' }}
-          </button>
-          <RouterLink to="/dashboard" class="btn btn-primary btn-sm">
-            Masuk Dashboard Siswa
-            <ArrowRight :size="15" />
-          </RouterLink>
-        </div>
-      </div>
+      <nav class="nav-actions">
+        <button class="theme-btn" @click="store.toggleTheme()">
+          <Sun v-if="isDark" :size="17" />
+          <Moon v-else :size="17" />
+          {{ isDark ? 'Mode Terang' : 'Mode Gelap' }}
+        </button>
+
+        <RouterLink to="/login" class="btn btn-outline">
+          Masuk
+        </RouterLink>
+      </nav>
     </header>
 
-    <section class="hero-section">
-      <div class="hero-inner">
-        <span class="badge badge-blue" style="margin-bottom: 14px;">Platform Pembelajaran Akademik &amp; Persiapan UTBK-SNBT</span>
-        <h1>Belajar Terstruktur, Simulasi Ujian Akurat, Diskusi Aktif.</h1>
-        <p class="hero-subtitle">
-          EDUCA membantu pelajar SMA kelas 10–12 dan pejuang UTBK/SNBT menguasai konsep inti melalui pustaka materi terkurasi, simulator tryout interaktif dengan papan coretan, forum tanya-jawab, dan catatan belajar pribadi.
+    <main>
+      <section class="hero">
+        <span class="badge badge-blue">
+          Teman Belajar Pelajar Indonesia
+        </span>
+
+        <h1>
+          Belajar Lebih Mudah,<br class="desktop-break" />
+          Bersama EDUCA!
+        </h1>
+
+        <p>
+          Temukan materi pelajaran, kerjakan latihan soal,
+          dan diskusikan hal yang belum kamu pahami.
+          Semua kebutuhan belajarmu ada di EDUCA.
         </p>
-        <div class="hero-cta-group">
-          <RouterLink to="/dashboard" class="btn btn-primary">
-            <LayoutDashboard :size="18" />
-            Buka Dashboard Siswa
+
+        <div class="actions">
+          <RouterLink to="/login" class="btn btn-primary">
+            Mulai Belajar
+            <ArrowRight :size="18" />
           </RouterLink>
-          <RouterLink to="/latihan" class="btn btn-outline">
-            <ClipboardList :size="18" />
-            Coba Tryout Akbar Nasional
-          </RouterLink>
+
+          <a href="#tentang" class="btn btn-outline">
+            Tentang EDUCA
+          </a>
         </div>
 
-        <div class="hero-highlights">
-          <div class="card highlight-box">
-            <BookOpen :size="22" class="hl-icon" />
-            <h3>Pustaka Materi Lengkap</h3>
-            <p>Filter SMA Kelas 10–12, UTBK/SNBT, dan Keterampilan Umum dalam format PDF, Rangkuman, &amp; Video.</p>
-          </div>
-          <div class="card highlight-box">
-            <ClipboardList :size="22" class="hl-icon" />
-            <h3>Simulator Ujian 1–25 Soal</h3>
-            <p>Lengkap dengan timer otomatis, palet nomor, tanda ragu-ragu, papan coretan virtual, dan pembahasan detail.</p>
-          </div>
-          <div class="card highlight-box">
-            <MessagesSquare :size="22" class="hl-icon" />
-            <h3>Forum &amp; Catatan Pribadi</h3>
-            <p>Diskusikan soal sulit bersama pelajar lain dan simpan rangkuman pribadi per mata pelajaran.</p>
-          </div>
+        <div class="features">
+          <article class="card feature">
+            <BookOpen :size="24" />
+            <h2>Materi Pelajaran</h2>
+            <p>
+              Temukan berbagai materi pelajaran yang bisa
+              kamu baca dan pelajari kapan saja.
+            </p>
+          </article>
+
+          <article class="card feature">
+            <ClipboardList :size="24" />
+            <h2>Latihan Soal</h2>
+            <p>
+              Kerjakan latihan soal untuk menguji
+              pemahamanmu terhadap materi pelajaran.
+            </p>
+          </article>
+
+          <article class="card feature">
+            <MessagesSquare :size="24" />
+            <h2>Forum Diskusi</h2>
+            <p>
+              Bertanya dan bertukar pendapat dengan
+              pelajar lain tentang materi pelajaran.
+            </p>
+          </article>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="tentang" class="about">
+        <div>
+          <span class="eyebrow">TENTANG EDUCA</span>
+          <h2>Semua Kebutuhan Belajar dalam Satu Tempat.</h2>
+        </div>
+
+        <p>
+          Mencari materi, latihan soal, dan tempat bertanya
+          terkadang membutuhkan waktu. Melalui EDUCA,
+          kamu bisa menemukan semuanya dalam satu tempat
+          sehingga kegiatan belajar menjadi lebih praktis.
+        </p>
+      </section>
+
+      <section class="closing">
+        <h2>Yuk, Mulai Belajar Bersama EDUCA!</h2>
+
+        <p>
+          Pilih materi yang ingin kamu pelajari,
+          kerjakan latihan soal, dan tambah pemahamanmu.
+        </p>
+
+        <RouterLink to="/login" class="btn btn-primary">
+          Mulai Belajar
+          <ArrowRight :size="18" />
+        </RouterLink>
+      </section>
+    </main>
   </div>
 </template>
 
@@ -71,122 +115,228 @@ import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import {
   ArrowRight,
-  Sun,
-  Moon,
-  LayoutDashboard,
-  ClipboardList,
   BookOpen,
-  MessagesSquare
+  ClipboardList,
+  GraduationCap,
+  MessagesSquare,
+  Moon,
+  Sun
 } from 'lucide-vue-next';
 import { useEducaStore } from '@/stores/educaStore';
 
 const store = useEducaStore();
-const isDark = computed(() => store.state.user.theme_preference === 'dark');
+
+const isDark = computed(
+  () => store.state.user.theme_preference === 'dark'
+);
 </script>
 
 <style scoped>
 .landing-page {
   min-height: 100vh;
   background: var(--bg-app);
+  color: var(--text-primary);
 }
 
 .landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
   border-bottom: 1px solid var(--border-color);
   background: var(--bg-surface);
 }
 
-.landing-nav-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 14px 24px;
+.brand {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.landing-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-weight: 800;
+  gap: 9px;
+  color: var(--text-primary);
   font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
 }
 
-.brand-badge {
+.brand-icon {
+  display: grid;
+  place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #2563eb, #38bdf8);
-  color: #ffffff;
+  border-radius: 11px;
+  background: var(--accent-primary);
+  color: white;
+}
+
+.nav-actions,
+.actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
 }
 
-.landing-actions {
+.theme-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
 }
 
-.hero-section {
-  padding: 64px 24px 80px;
-}
-
-.hero-inner {
+.hero {
   max-width: 1080px;
-  margin: 0 auto;
+  margin: auto;
+  padding: 70px 24px 58px;
   text-align: center;
 }
 
-.hero-inner h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.15;
-  max-width: 780px;
-  margin: 0 auto 18px;
+.hero h1 {
+  max-width: 850px;
+  margin: 22px auto 16px;
+  font-size: clamp(2.1rem, 5vw, 3.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
 }
 
-.hero-subtitle {
-  max-width: 680px;
-  margin: 0 auto 28px;
+.hero > p {
+  max-width: 650px;
+  margin: 0 auto;
   color: var(--text-secondary);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
 }
 
-.hero-cta-group {
-  display: flex;
-  flex-wrap: wrap;
+.actions {
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 48px;
+  margin: 26px 0 52px;
 }
 
-.hero-highlights {
+.features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
   text-align: left;
 }
 
-.highlight-box {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.feature {
+  padding: 24px;
 }
 
-.hl-icon {
+.feature > svg {
   color: var(--accent-primary);
 }
 
-.highlight-box h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
+.feature h2 {
+  margin: 18px 0 8px;
+  font-size: 1.08rem;
 }
 
-.highlight-box p {
-  font-size: 0.88rem;
+.feature p {
+  margin: 0;
   color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1032px;
+  margin: 12px auto 54px;
+  padding: 38px 42px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+}
+
+.eyebrow {
+  color: var(--accent-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.about h2 {
+  margin: 12px 0 0;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.about > p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.closing {
+  padding: 44px 24px 64px;
+  background: var(--bg-subtle);
+  text-align: center;
+}
+
+.closing h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.closing p {
+  margin: 10px 0 22px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about {
+    margin: 12px 24px 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .landing-nav {
+    padding: 14px 18px;
+  }
+
+  .theme-btn {
+    font-size: 0;
+  }
+
+  .hero {
+    padding: 52px 20px 40px;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    padding: 20px;
+  }
+
+  .actions {
+    margin-bottom: 35px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 8px 18px 38px;
+    padding: 25px;
+  }
+
+  .about h2,
+  .closing h2 {
+    font-size: 1.5rem;
+  }
 }
 </style>
