@@ -302,11 +302,9 @@
             <div>
               <label class="field-label" for="ask-lvl">Jenjang</label>
               <select id="ask-lvl" v-model="askForm.level" class="select">
-                <option value="SMA Kelas 10">SMA Kelas 10</option>
-                <option value="SMA Kelas 11">SMA Kelas 11</option>
                 <option value="SMA Kelas 12">SMA Kelas 12</option>
-                <option value="UTBK/SNBT">UTBK/SNBT</option>
-                <option value="Keterampilan Umum">Keterampilan Umum</option>
+                <option value="Persiapan TKA">Persiapan TKA</option>
+                <option value="Materi Pendukung">Materi Pendukung</option>
               </select>
             </div>
           </div>
@@ -318,7 +316,7 @@
               v-model="askForm.tagsText"
               type="text"
               class="input"
-              placeholder="Kalkulus, Turunan, SNBT"
+              placeholder="Matematika, Literasi, Penalaran"
             />
           </div>
 
@@ -394,7 +392,7 @@ const statusFilters = [
 const askForm = reactive({
   title: '',
   subject: 'Matematika',
-  level: 'UTBK/SNBT',
+  level: 'SMA Kelas 12',
   tagsText: '',
   body: ''
 });

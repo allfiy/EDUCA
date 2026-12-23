@@ -4,41 +4,24 @@
       <div>
         <h2 class="page-title">Pustaka Materi</h2>
         <p class="page-subtitle">
-          Akses modul PDF, rangkuman konsep, dan video pembelajaran untuk SMA Kelas 10–12 hingga UTBK/SNBT.
+          Pelajari materi SMA kelas 12 dan persiapan Tes Kemampuan Akademik (TKA)
+          langsung melalui bacaan teks di EDUCA.
         </p>
       </div>
 
       <div class="view-tabs">
-        <button
-          type="button"
-          class="chip"
-          :class="{ active: activeTab === 'all' }"
-          @click="activeTab = 'all'"
-        >
+        <button type="button" class="chip" :class="{ active: activeTab === 'all' }" @click="activeTab = 'all'">
           Semua Materi ({{ state.materials.length }})
         </button>
-        <button
-          type="button"
-          class="chip"
-          :class="{ active: activeTab === 'bookmarks' }"
-          @click="activeTab = 'bookmarks'"
-        >
-          <Bookmark :size="14" />
-          Bookmark ({{ bookmarkedCount }})
+        <button type="button" class="chip" :class="{ active: activeTab === 'bookmarks' }" @click="activeTab = 'bookmarks'">
+          <Bookmark :size="14" /> Bookmark ({{ bookmarkedCount }})
         </button>
-        <button
-          type="button"
-          class="chip"
-          :class="{ active: activeTab === 'history' }"
-          @click="activeTab = 'history'"
-        >
-          <History :size="14" />
-          Riwayat Dibuka ({{ historyMaterials.length }})
+        <button type="button" class="chip" :class="{ active: activeTab === 'history' }" @click="activeTab = 'history'">
+          <History :size="14" /> Riwayat Dibuka ({{ historyMaterials.length }})
         </button>
       </div>
     </div>
 
-    <!-- Search & Filter Bar -->
     <section class="card filter-panel">
       <div class="filter-top-row">
         <div class="search-input-wrap">
@@ -47,82 +30,65 @@
             v-model="searchQuery"
             type="search"
             class="input"
-            style="padding-left: 38px;"
             placeholder="Cari judul materi, topik, atau kata kunci..."
+            aria-label="Cari materi"
           />
         </div>
 
         <select v-model="selectedSubject" class="select filter-select" aria-label="Filter mata pelajaran">
           <option value="Semua">Semua Mata Pelajaran</option>
-          <option v-for="subj in subjects" :key="subj" :value="subj">{{ subj }}</option>
-        </select>
-
-        <select v-model="selectedFormat" class="select filter-select" aria-label="Filter format materi">
-          <option value="Semua">Semua Format</option>
-          <option value="PDF">Format PDF</option>
-          <option value="Rangkuman">Rangkuman</option>
-          <option value="Video">Video</option>
+          <option v-for="subject in subjects" :key="subject" :value="subject">{{ subject }}</option>
         </select>
       </div>
 
-      <!-- Level Chips (SMA 10, 11, 12, UTBK/SNBT, Keterampilan Umum) -->
       <div class="level-chips">
         <button
-          v-for="lvl in levels"
-          :key="lvl"
+          v-for="level in levels"
+          :key="level"
           type="button"
           class="chip"
-          :class="{ active: selectedLevel === lvl }"
-          @click="selectedLevel = lvl"
+          :class="{ active: selectedLevel === level }"
+          @click="selectedLevel = level"
         >
-          {{ lvl }}
+          {{ level }}
         </button>
       </div>
     </section>
 
-    <!-- Material History Strip when viewing All or History -->
     <section v-if="activeTab === 'history' && historyMaterials.length" class="card">
-      <h3 style="font-size: 1rem; margin-bottom: 12px;">Riwayat Materi yang Pernah Dibuka</h3>
+      <h3 class="history-heading">Riwayat Materi yang Pernah Dibuka</h3>
       <div class="history-list">
-        <div
-          v-for="mat in historyMaterials"
-          :key="'hist-' + mat.id"
-          class="history-row"
-          @click="openMaterialDetail(mat)"
-        >
-          <div>
-            <div style="font-weight: 600; font-size: 0.9rem;">{{ mat.title }}</div>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">
-              {{ mat.subject }} • {{ mat.format }} • Terakhir dibuka {{ formatDateTime(mat.last_opened_at) }}
+        <div v-for="material in historyMaterials" :key="'history-' + material.id" class="history-row" @click="openMaterialDetail(material)">
+          <div class="history-info">
+            <div class="history-title">{{ material.title }}</div>
+            <div class="history-meta">
+              {{ material.subject }} • {{ material.duration_label }} • Terakhir dibuka {{ formatDateTime(material.last_opened_at) }}
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <span class="badge" :class="mat.is_completed ? 'badge-green' : 'badge-blue'">
-              {{ mat.is_completed ? 'Selesai' : mat.progress_percent + '%' }}
+          <div class="history-actions">
+            <span class="badge" :class="material.is_completed ? 'badge-green' : 'badge-blue'">
+              {{ material.is_completed ? 'Selesai' : material.progress_percent + '%' }}
             </span>
-            <button type="button" class="btn btn-secondary btn-sm">Buka Lagi</button>
+            <button type="button" class="btn btn-secondary btn-sm" @click.stop="openMaterialDetail(material)">Baca Lagi</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Materials Grid -->
     <section v-if="filteredMaterials.length" class="materials-grid">
       <MaterialCard
-        v-for="mat in filteredMaterials"
-        :key="mat.id"
-        :material="mat"
+        v-for="material in filteredMaterials"
+        :key="material.id"
+        :material="material"
         @open="openMaterialDetail"
         @toggle-bookmark="store.toggleBookmark($event)"
       />
     </section>
 
     <div v-else class="card empty-state">
-      <BookOpen :size="36" style="margin-bottom: 10px; opacity: 0.5;" />
-      <p style="font-weight: 600; color: var(--text-primary);">Materi tidak ditemukan</p>
-      <p style="font-size: 0.85rem; margin-top: 4px;">
-        Coba ubah filter jenjang, mata pelajaran, atau kata kunci pencarianmu.
-      </p>
+      <BookOpen :size="36" class="empty-icon" />
+      <p class="empty-title">Materi tidak ditemukan</p>
+      <p class="empty-description">Coba ubah kategori, mata pelajaran, atau kata kunci pencarianmu.</p>
     </div>
 
     <MaterialDetailModal
@@ -150,76 +116,66 @@ const activeTab = ref('all');
 const searchQuery = ref('');
 const selectedLevel = ref('Semua');
 const selectedSubject = ref('Semua');
-const selectedFormat = ref('Semua');
 const activeMaterial = ref(null);
 
-const levels = ['Semua', 'SMA Kelas 10', 'SMA Kelas 11', 'SMA Kelas 12', 'UTBK/SNBT', 'Keterampilan Umum'];
+const levels = ['Semua', 'SMA Kelas 12', 'Persiapan TKA', 'Materi Pendukung'];
 
-const subjects = computed(() => {
-  const set = new Set(state.materials.map((m) => m.subject));
-  return Array.from(set);
-});
-
-const bookmarkedCount = computed(() => state.materials.filter((m) => m.is_bookmarked).length);
+const subjects = computed(() => [...new Set(state.materials.map((material) => material.subject))].sort());
+const bookmarkedCount = computed(() => state.materials.filter((material) => material.is_bookmarked).length);
 
 const historyMaterials = computed(() =>
   state.materials
-    .filter((m) => m.last_opened_at)
+    .filter((material) => material.last_opened_at)
     .slice()
     .sort((a, b) => new Date(b.last_opened_at) - new Date(a.last_opened_at))
 );
 
 const filteredMaterials = computed(() => {
-  let list = state.materials;
+  let list = [...state.materials];
 
   if (activeTab.value === 'bookmarks') {
-    list = list.filter((m) => m.is_bookmarked);
+    list = list.filter((material) => material.is_bookmarked);
   } else if (activeTab.value === 'history') {
     list = historyMaterials.value;
   }
 
-  if (selectedLevel.value !== 'Semua') {
-    list = list.filter((m) => m.level === selectedLevel.value);
+  if (selectedLevel.value === 'Persiapan TKA') {
+    list = list.filter((material) => material.level === 'Persiapan TKA');
+  } else if (selectedLevel.value === 'Materi Pendukung') {
+    list = list.filter((material) => material.level === 'Keterampilan Umum');
+  } else if (selectedLevel.value !== 'Semua') {
+    list = list.filter((material) => material.level === selectedLevel.value);
   }
 
   if (selectedSubject.value !== 'Semua') {
-    list = list.filter((m) => m.subject === selectedSubject.value);
+    list = list.filter((material) => material.subject === selectedSubject.value);
   }
 
-  if (selectedFormat.value !== 'Semua') {
-    list = list.filter((m) => m.format === selectedFormat.value);
-  }
-
-  const q = searchQuery.value.trim().toLowerCase();
-  if (q) {
-    list = list.filter(
-      (m) =>
-        m.title.toLowerCase().includes(q) ||
-        m.description.toLowerCase().includes(q) ||
-        m.subject.toLowerCase().includes(q)
+  const query = searchQuery.value.trim().toLowerCase();
+  if (query) {
+    list = list.filter((material) =>
+      [material.title, material.description, material.subject, material.content_body]
+        .some((value) => String(value || '').toLowerCase().includes(query))
     );
   }
 
   return list;
 });
 
-function openMaterialDetail(mat) {
-  store.openMaterial(mat.id);
-  activeMaterial.value = mat;
+function openMaterialDetail(material) {
+  store.openMaterial(material.id);
+  activeMaterial.value = material;
 }
 
 function checkRouteOpen() {
   const id = Number(route.query.openMaterialId);
-  if (id) {
-    const found = state.materials.find((m) => m.id === id);
-    if (found) openMaterialDetail(found);
-  }
+  if (!id) return;
+  const found = state.materials.find((material) => material.id === id);
+  if (found) openMaterialDetail(found);
 }
 
-onMounted(checkRouteOpen);
-watch(() => route.query.openMaterialId, checkRouteOpen);
-
 function formatDateTime(iso) {
+  if (!iso) return '-';
   return new Date(iso).toLocaleDateString('id-ID', {
     day: 'numeric',
     month: 'short',
@@ -227,90 +183,32 @@ function formatDateTime(iso) {
     minute: '2-digit'
   });
 }
+
+onMounted(checkRouteOpen);
+watch(() => route.query.openMaterialId, checkRouteOpen);
 </script>
 
 <style scoped>
-.materials-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.view-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.filter-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.filter-top-row {
-  display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr;
-  gap: 12px;
-}
-
-.search-input-wrap {
-  position: relative;
-}
-
-.search-ico {
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-}
-
-.level-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.materials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.history-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: var(--bg-input);
-  border: 1px solid var(--border-color);
-  cursor: pointer;
-}
-
-.history-row:hover {
-  border-color: var(--accent-primary);
-}
-
-@media (max-width: 1120px) {
-  .materials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .filter-top-row,
-  .materials-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.materials-page { display: flex; flex-direction: column; gap: 20px; }
+.view-tabs, .level-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-panel { display: flex; flex-direction: column; gap: 14px; }
+.filter-top-row { display: grid; grid-template-columns: 1.8fr 1fr; gap: 12px; }
+.search-input-wrap { position: relative; }
+.search-input-wrap .input { width: 100%; padding-left: 38px; }
+.search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.history-heading { font-size: 1rem; margin-bottom: 12px; }
+.history-list { display: flex; flex-direction: column; gap: 10px; }
+.history-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border-color); cursor: pointer; }
+.history-row:hover { border-color: var(--accent-primary); }
+.history-info { min-width: 0; }
+.history-title { font-weight: 600; font-size: .9rem; }
+.history-meta { font-size: .78rem; color: var(--text-muted); margin-top: 3px; }
+.history-actions { display: flex; align-items: center; gap: 10px; }
+.materials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.empty-state { text-align: center; padding: 36px 18px; }
+.empty-icon { margin-bottom: 10px; opacity: .5; }
+.empty-title { font-weight: 600; color: var(--text-primary); }
+.empty-description { font-size: .85rem; margin-top: 4px; color: var(--text-muted); }
+@media (max-width: 1120px) { .materials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .filter-top-row, .materials-grid { grid-template-columns: 1fr; } }
 </style>

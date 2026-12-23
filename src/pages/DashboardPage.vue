@@ -142,7 +142,7 @@
           <div class="section-head">
             <div>
               <h3>Rekomendasi Materi</h3>
-              <p class="section-desc">Dipilih sesuai jenjang {{ state.user.education_level }} dan persiapan UTBK</p>
+              <p class="section-desc">Dipilih sesuai jenjang {{ state.user.education_level }} dan persiapan TKA</p>
             </div>
             <RouterLink to="/materi" class="btn btn-ghost btn-sm">Jelajahi</RouterLink>
           </div>
@@ -165,13 +165,13 @@
         </section>
       </div>
 
-      <!-- Right Column: Riwayat Skor Tryout & Jadwal Mingguan -->
+      <!-- Right Column: Riwayat Simulasi & Jadwal Mingguan -->
       <div class="dashboard-col-side">
-        <!-- Riwayat Skor Tryout Terakhir -->
+        <!-- Riwayat Hasil Simulasi TKA -->
         <section class="card">
           <div class="section-head">
             <div>
-              <h3>Riwayat Skor Tryout Terakhir</h3>
+              <h3>Riwayat Hasil Simulasi TKA</h3>
               <p class="section-desc">Evaluasi performa simulasi ujian</p>
             </div>
             <RouterLink to="/latihan" class="btn btn-ghost btn-sm">Lihat Semua</RouterLink>

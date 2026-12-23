@@ -19,7 +19,7 @@
         <div>
           <h2 class="page-title">Latihan Soal &amp; Simulasi Ujian</h2>
           <p class="page-subtitle">
-            Uji kesiapan akademikmu melalui tryout nasional dan paket drill per topik.
+            Latih kemampuan akademik kelas 12 melalui latihan terarah dan simulasi persiapan Tes Kemampuan Akademik (TKA).
           </p>
         </div>
       </div>
@@ -60,7 +60,7 @@
       <section v-if="tryoutAkbar" class="tryout-banner">
         <div class="tryout-content">
           <div class="tryout-badges">
-            <span class="tryout-tag">TRYOUT AKBAR NASIONAL</span>
+            <span class="tryout-tag">SIMULASI PERSIAPAN TKA</span>
             <span class="tryout-level">{{ tryoutAkbar.jenjang }} • {{ tryoutAkbar.difficulty }}</span>
           </div>
           <h3>{{ tryoutAkbar.title }}</h3>
@@ -80,7 +80,7 @@
           </button>
           <button type="button" class="btn btn-outline" style="border-color: rgba(255,255,255,0.55); color: #ffffff;" @click="showBlueprint = true">
             <ListChecks :size="16" />
-            Lihat Kisi-kisi &amp; Komposisi
+            Lihat Cakupan Materi &amp; Komposisi
           </button>
         </div>
       </section>
@@ -90,7 +90,7 @@
         <div class="section-head" style="margin-bottom: 14px;">
           <div>
             <h3>Katalog Paket Latihan</h3>
-            <p class="section-desc">Pilih paket soal berdasarkan jenjang, rumpun, dan tingkat kesulitan</p>
+            <p class="section-desc">Pilih paket latihan kelas 12 berdasarkan mata pelajaran dan tingkat kesulitan</p>
           </div>
         </div>
 
@@ -108,17 +108,15 @@
 
           <select v-model="filterJenjang" class="select" aria-label="Filter jenjang">
             <option value="Semua">Semua Jenjang</option>
-            <option value="SMA Kelas 10">SMA Kelas 10</option>
-            <option value="SMA Kelas 11">SMA Kelas 11</option>
             <option value="SMA Kelas 12">SMA Kelas 12</option>
-            <option value="UTBK/SNBT">UTBK/SNBT</option>
-            <option value="Keterampilan Umum">Keterampilan Umum</option>
+            <option value="Persiapan TKA">Persiapan TKA</option>
+            <option value="Keterampilan Umum">Materi Pendukung</option>
           </select>
 
           <select v-model="filterRumpun" class="select" aria-label="Filter rumpun mata pelajaran">
             <option value="Semua">Semua Rumpun</option>
-            <option value="TPS & Literasi">TPS &amp; Literasi</option>
-            <option value="Saintek / MIPA">Saintek / MIPA</option>
+            <option value="Literasi & Penalaran">Literasi &amp; Penalaran</option>
+            <option value="Matematika &amp; Sains">Matematika &amp; Sains</option>
             <option value="Keterampilan Umum">Keterampilan Umum</option>
           </select>
 
@@ -213,14 +211,14 @@
     <div v-if="showBlueprint && tryoutAkbar" class="modal-backdrop" @click.self="showBlueprint = false">
       <div class="modal-panel" style="max-width: 580px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <h3>Kisi-kisi &amp; Komposisi {{ tryoutAkbar.title }}</h3>
+          <h3>Cakupan Materi &amp; Komposisi {{ tryoutAkbar.title }}</h3>
           <button type="button" class="icon-btn" @click="showBlueprint = false">
             <X :size="18" />
           </button>
         </div>
 
         <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
-          Komposisi resmi 25 soal berdurasi 45 menit mencakup kemampuan penalaran, literasi, dan sains terpadu:
+          Contoh cakupan latihan ini meliputi kemampuan penalaran, literasi, dan pemahaman konsep. Sesuaikan jumlah soal dan durasi dengan paket yang dipilih:
         </p>
 
         <table class="history-table" style="margin-bottom: 18px;">

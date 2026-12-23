@@ -148,7 +148,7 @@ export function useEducaStore() {
       id: Date.now(),
       package_id: packageId,
       package_title: pkg?.title || 'Paket Latihan',
-      jenjang: pkg?.jenjang || 'UTBK/SNBT',
+      jenjang: pkg?.jenjang || 'Persiapan TKA',
       subject_group: pkg?.subject_group || 'Umum',
       difficulty: pkg?.difficulty || 'Sedang',
       score,

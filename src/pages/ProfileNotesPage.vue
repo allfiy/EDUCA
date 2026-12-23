@@ -4,7 +4,7 @@
       <div>
         <h2 class="page-title">Profil &amp; Catatan Belajar</h2>
         <p class="page-subtitle">
-          Kelola identitas akademik, target belajar, preferensi tema, serta catatan pribadimu.
+          Kelola profil kelas 12, target persiapan TKA, preferensi tampilan, dan catatan belajarmu.
         </p>
       </div>
 
@@ -112,14 +112,12 @@
           <div>
             <label class="field-label" for="prof-level">Jenjang Pendidikan</label>
             <select id="prof-level" v-model="profileForm.education_level" class="select">
-              <option value="SMA Kelas 10">SMA Kelas 10</option>
-              <option value="SMA Kelas 11">SMA Kelas 11</option>
               <option value="SMA Kelas 12">SMA Kelas 12</option>
               <option value="Gap Year / Alumni">Gap Year / Alumni</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="prof-track">Fokus / Peminatan</label>
+            <label class="field-label" for="prof-track">Fokus Mata Pelajaran</label>
             <input id="prof-track" v-model="profileForm.study_track" type="text" class="input" />
           </div>
         </div>

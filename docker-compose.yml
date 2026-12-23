@@ -1,0 +1,46 @@
+services:
+  webserver:
+    build:
+      context: ./webserver
+      dockerfile: Dockerfile
+    container_name: educa-webserver
+    ports:
+      - "8081:80"
+    volumes:
+      - ./webserver/webfolder:/var/www/html
+    networks:
+      - educa-network
+
+  databaseserver:
+    image: mariadb:latest
+    container_name: databaseserver
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: educa123
+    ports:
+      - "3307:3306"
+    volumes:
+      - educa-db-data:/var/lib/mysql
+    networks:
+      - educa-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: educa-phpmyadmin
+    restart: always
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: databaseserver
+      PMA_PORT: 3306
+    depends_on:
+      - databaseserver
+    networks:
+      - educa-network
+
+networks:
+  educa-network:
+    driver: bridge
+
+volumes:
+  educa-db-data:

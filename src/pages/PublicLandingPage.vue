@@ -24,7 +24,7 @@
     <main>
       <section class="hero">
         <span class="badge badge-blue">
-          Teman Belajar Pelajar Indonesia
+          Platform Belajar Kelas 12 & Persiapan TKA
         </span>
 
         <h1>
@@ -33,9 +33,9 @@
         </h1>
 
         <p>
-          Temukan materi pelajaran, kerjakan latihan soal,
-          dan diskusikan hal yang belum kamu pahami.
-          Semua kebutuhan belajarmu ada di EDUCA.
+          Persiapkan diri menghadapi Tes Kemampuan Akademik (TKA)
+          melalui materi kelas 12, latihan soal, simulasi, dan
+          forum diskusi dalam satu platform belajar.
         </p>
 
         <div class="actions">
@@ -54,8 +54,8 @@
             <BookOpen :size="24" />
             <h2>Materi Pelajaran</h2>
             <p>
-              Temukan berbagai materi pelajaran yang bisa
-              kamu baca dan pelajari kapan saja.
+              Pelajari materi kelas 12 dan konsep pendukung TKA
+              melalui materi berbentuk teks dan rangkuman yang mudah dipahami.
             </p>
           </article>
 
@@ -63,8 +63,8 @@
             <ClipboardList :size="24" />
             <h2>Latihan Soal</h2>
             <p>
-              Kerjakan latihan soal untuk menguji
-              pemahamanmu terhadap materi pelajaran.
+              Asah kemampuan melalui latihan terarah dan
+              simulasi persiapan TKA.
             </p>
           </article>
 
@@ -72,8 +72,8 @@
             <MessagesSquare :size="24" />
             <h2>Forum Diskusi</h2>
             <p>
-              Bertanya dan bertukar pendapat dengan
-              pelajar lain tentang materi pelajaran.
+              Diskusikan materi dan strategi belajar bersama
+              pelajar lainnya.
             </p>
           </article>
         </div>
@@ -82,23 +82,23 @@
       <section id="tentang" class="about">
         <div>
           <span class="eyebrow">TENTANG EDUCA</span>
-          <h2>Semua Kebutuhan Belajar dalam Satu Tempat.</h2>
+          <h2>Persiapan TKA Lebih Terarah Bersama EDUCA.</h2>
         </div>
 
         <p>
-          Mencari materi, latihan soal, dan tempat bertanya
-          terkadang membutuhkan waktu. Melalui EDUCA,
-          kamu bisa menemukan semuanya dalam satu tempat
-          sehingga kegiatan belajar menjadi lebih praktis.
+          EDUCA membantu siswa kelas 12 belajar lebih terstruktur
+          melalui pustaka materi, latihan dan simulasi TKA,
+          pemantauan progres, serta ruang diskusi. Belajar
+          menjadi lebih terarah dalam satu platform.
         </p>
       </section>
 
       <section class="closing">
-        <h2>Yuk, Mulai Belajar Bersama EDUCA!</h2>
+        <h2>Siap Persiapkan TKA Bersama EDUCA?</h2>
 
         <p>
-          Pilih materi yang ingin kamu pelajari,
-          kerjakan latihan soal, dan tambah pemahamanmu.
+          Mulai dari memahami materi, berlatih soal, hingga
+          mengevaluasi perkembangan belajarmu.
         </p>
 
         <RouterLink to="/login" class="btn btn-primary">

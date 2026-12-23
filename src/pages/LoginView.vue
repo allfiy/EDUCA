@@ -11,7 +11,7 @@
 
       <div class="intro-content">
         <span class="label">EDUCA - TEMAN BELAJAR</span>
-        <h1>Belajar Jadi Lebih Mudah Bersama EDUCA.</h1>
+        <h1>Persiapkan TKA Lebih Terarah Bersama EDUCA.</h1>
         <p>
           Cari materi pelajaran, latihan soal, dan tempat
           berdiskusi untuk membantu kegiatan belajarmu.
