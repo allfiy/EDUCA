@@ -58,6 +58,12 @@ if (hitung('materi WHERE file_pdf IS NOT NULL') == 0) {
     jalankanSql(__DIR__ . '/database/02_materi_kelas12.sql');
 }
 
+jalankanSql(__DIR__ . '/database/03_hapus_materi_contoh.sql');
+
+if (hitung("materi WHERE file_pdf LIKE 'TKA/%'") == 0) {
+    jalankanSql(__DIR__ . '/database/04_materi_ppkn_tka.sql');
+}
+
 $semuaPelajar = db()->query("SELECT id_pelajar, kata_sandi FROM pelajar")->fetchAll();
 $update = db()->prepare("UPDATE pelajar SET kata_sandi = ? WHERE id_pelajar = ?");
 foreach ($semuaPelajar as $pelajar) {

@@ -16,7 +16,7 @@ npm run dev
 - phpMyAdmin: http://localhost:8082 (root / educa123)
 - Akun contoh: andi@email.com / andi123
 
-`setup.php` aman dijalankan ulang; data yang sudah ada tidak dihapus.
+`setup.php` aman dijalankan ulang; yang dihapus hanya 8 materi contoh bawaan `02_data.sql`.
 Setelah mengubah tampilan, jalankan `npm run build`, lalu salin isi `dist` ke `webserver/webfolder`
 supaya versi di http://localhost:8081 ikut berubah.
 

@@ -19,11 +19,13 @@ function formatMateri($materi)
         $ringkasan .= '...';
     }
 
-    $level = 'Materi Contoh';
+    $level = 'SMA Kelas 12';
     $pdfUrl = null;
     if ($materi['file_pdf']) {
-        $level = 'SMA Kelas 12';
         $pdfUrl = '/api/materials/' . $materi['id_materi'] . '/pdf';
+        if (strpos($materi['file_pdf'], 'TKA/') === 0) {
+            $level = 'Persiapan TKA';
+        }
     }
 
     return [
@@ -70,7 +72,7 @@ function daftarMateri()
         $params[] = "%$cari%";
         $params[] = "%$cari%";
     }
-    $sql .= " ORDER BY materi.id_materi DESC";
+    $sql .= " ORDER BY mata_pelajaran.nama_mapel, materi.id_materi";
 
     $stmt = db()->prepare($sql);
     $stmt->execute($params);
