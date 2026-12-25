@@ -1,61 +1,71 @@
 <?php
-// Menyiapkan database. Aman dijalankan berulang: data yang sudah ada tidak dihapus.
-if (PHP_SAPI !== 'cli') {
+if (php_sapi_name() != 'cli') {
     exit('Jalankan lewat terminal.');
 }
-require __DIR__ . '/src/db.php';
-$nama = (require __DIR__ . '/config/database.php')['name'];
-$erd = getenv('ERD_DIR') ?: __DIR__ . '/../docs/erd';
 
-// Database kadang butuh beberapa detik untuk siap setelah Docker dinyalakan.
-for ($i = 1; ; $i++) {
+require __DIR__ . '/src/db.php';
+
+$config = require __DIR__ . '/config/database.php';
+$folderErd = getenv('ERD_DIR') ?: __DIR__ . '/../docs/erd';
+
+function jalankanSql($file)
+{
+    $sql = file_get_contents($file);
+    $sql = str_replace('utf8mb4_0900_ai_ci', 'utf8mb4_unicode_ci', $sql);
+
+    $stmt = db()->query($sql);
+    while ($stmt->nextRowset()) {
+    }
+    echo "Selesai: " . basename($file) . "\n";
+}
+
+function hitung($tabel)
+{
+    return (int) db()->query("SELECT COUNT(*) FROM $tabel")->fetchColumn();
+}
+
+$server = null;
+$percobaan = 0;
+while ($server === null) {
     try {
-        db(false);
-        break;
+        $server = koneksiServer();
     } catch (PDOException $e) {
-        if ($i === 20) {
-            exit("Database tidak bisa dihubungi: {$e->getMessage()}\n");
+        $percobaan++;
+        if ($percobaan == 20) {
+            exit("Database tidak bisa dihubungi: " . $e->getMessage() . "\n");
         }
         sleep(2);
     }
 }
-db(false)->exec("CREATE DATABASE IF NOT EXISTS `$nama` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
 
-function jalankanSql(string $file): void
-{
-    // Collation khusus MySQL 8 diganti supaya cocok di semua versi MariaDB.
-    $sql = str_replace('utf8mb4_0900_ai_ci', 'utf8mb4_unicode_ci', file_get_contents($file));
-    $hasil = db()->query($sql);
-    while ($hasil->nextRowset()) {
-        // Membaca semua hasil supaya error di tengah file ikut terdeteksi.
-    }
-    $hasil->closeCursor();
-    echo 'Selesai: ' . basename($file) . "\n";
-}
-function jumlah(string $sql): int
-{
-    return (int) db()->query($sql)->fetchColumn();
+$server->exec("CREATE DATABASE IF NOT EXISTS `" . $config['name'] . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
+$adaTabel = db()->query("SHOW TABLES LIKE 'pelajar'")->fetch();
+if (!$adaTabel) {
+    jalankanSql($folderErd . '/01_skema.sql');
 }
 
-if (!db()->query("SHOW TABLES LIKE 'pelajar'")->fetch()) {
-    jalankanSql("$erd/01_skema.sql");
+if (hitung('pelajar') == 0 && hitung('mata_pelajaran') == 0) {
+    jalankanSql($folderErd . '/02_data.sql');
 }
-if (jumlah('SELECT (SELECT COUNT(*) FROM pelajar) + (SELECT COUNT(*) FROM mata_pelajaran)') === 0) {
-    jalankanSql("$erd/02_data.sql");
-}
-if (!db()->query("SHOW COLUMNS FROM materi LIKE 'file_pdf'")->fetch()) {
+
+$adaKolom = db()->query("SHOW COLUMNS FROM materi LIKE 'file_pdf'")->fetch();
+if (!$adaKolom) {
     jalankanSql(__DIR__ . '/database/01_tambah_file_pdf.sql');
 }
-if (jumlah('SELECT COUNT(*) FROM materi WHERE file_pdf IS NOT NULL') === 0) {
+
+if (hitung('materi WHERE file_pdf IS NOT NULL') == 0) {
     jalankanSql(__DIR__ . '/database/02_materi_kelas12.sql');
 }
 
-// Data awal masih menyimpan kata sandi sebagai teks biasa, jadi di-hash di sini.
-$ubah = db()->prepare('UPDATE pelajar SET kata_sandi = ? WHERE id_pelajar = ?');
-foreach (db()->query('SELECT id_pelajar, kata_sandi FROM pelajar')->fetchAll() as $p) {
-    if (password_get_info($p['kata_sandi'])['algo'] === null) {
-        $ubah->execute([password_hash($p['kata_sandi'], PASSWORD_BCRYPT), $p['id_pelajar']]);
+$semuaPelajar = db()->query("SELECT id_pelajar, kata_sandi FROM pelajar")->fetchAll();
+$update = db()->prepare("UPDATE pelajar SET kata_sandi = ? WHERE id_pelajar = ?");
+foreach ($semuaPelajar as $pelajar) {
+    $info = password_get_info($pelajar['kata_sandi']);
+    if ($info['algoName'] == 'unknown') {
+        $hash = password_hash($pelajar['kata_sandi'], PASSWORD_DEFAULT);
+        $update->execute([$hash, $pelajar['id_pelajar']]);
     }
 }
-echo 'Database siap: ' . jumlah('SELECT COUNT(*) FROM materi') . ' materi, '
-    . jumlah('SELECT COUNT(*) FROM pelajar') . " pelajar.\n";
+
+echo "Database siap: " . hitung('materi') . " materi, " . hitung('pelajar') . " pelajar.\n";

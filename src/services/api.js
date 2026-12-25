@@ -56,7 +56,6 @@ async function requestPhpApi(endpoint, options = {}) {
   }
 }
 
-// Untuk login/register: pesan error dari server diteruskan ke halaman.
 async function kirimAkun(endpoint, payload) {
   let response;
   try {
@@ -88,7 +87,6 @@ export const educaApi = {
     return kirimAkun('/logout', {});
   },
 
-  // null jika belum login atau backend mati
   async getMe() {
     try {
       return (await requestPhpApi('/me')).data;
@@ -97,7 +95,6 @@ export const educaApi = {
     }
   },
 
-  // null jika backend mati, supaya data contoh tetap dipakai
   async getMaterials() {
     try {
       return (await requestPhpApi('/materials')).data;

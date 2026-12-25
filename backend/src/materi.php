@@ -1,77 +1,107 @@
 <?php
-// Pengelolaan materi (WBS 4.2.2).
 
-const SQL_MATERI = 'SELECT m.id_materi, m.judul, m.isi, m.file_pdf, t.nama_topik, mp.nama_mapel
-    FROM materi m
-    JOIN topik t ON m.id_topik = t.id_topik
-    JOIN mata_pelajaran mp ON t.id_mapel = mp.id_mapel';
-
-// Mengubah nama kolom database menjadi nama yang dipakai komponen Vue.
-function formatMateri(array $m): array
+function queryMateri()
 {
-    $isi = trim(preg_replace('/\s+/u', ' ', $m['isi']));
-    preg_match('/^.{0,150}(?=\s|$)/u', $isi, $potongan);
-    $ringkas = $potongan[0] ?? '';
-    $menit = max(1, (int) ceil(count(explode(' ', $isi)) / 150));
+    return "SELECT materi.id_materi, materi.judul, materi.isi, materi.file_pdf,
+                topik.nama_topik, mata_pelajaran.nama_mapel
+            FROM materi
+            JOIN topik ON materi.id_topik = topik.id_topik
+            JOIN mata_pelajaran ON topik.id_mapel = mata_pelajaran.id_mapel";
+}
+
+function formatMateri($materi)
+{
+    $kata = preg_split('/\s+/', trim($materi['isi']));
+    $jumlahKata = count($kata);
+
+    $ringkasan = implode(' ', array_slice($kata, 0, 20));
+    if ($jumlahKata > 20) {
+        $ringkasan .= '...';
+    }
+
+    $level = 'Materi Contoh';
+    $pdfUrl = null;
+    if ($materi['file_pdf']) {
+        $level = 'SMA Kelas 12';
+        $pdfUrl = '/api/materials/' . $materi['id_materi'] . '/pdf';
+    }
 
     return [
-        'id'             => (int) $m['id_materi'],
-        'title'          => $m['judul'],
-        'description'    => $ringkas . (strlen($ringkas) < strlen($isi) ? '…' : ''),
-        'content_body'   => $m['isi'],
-        'subject'        => $m['nama_mapel'],
-        'topic'          => $m['nama_topik'],
-        'level'          => 'SMA Kelas 12',
-        'duration_label' => "$menit Menit Baca",
-        'author_name'    => 'Tim EDUCA',
-        'pdf_url'        => $m['file_pdf'] ? "/api/materials/{$m['id_materi']}/pdf" : null,
+        'id' => (int) $materi['id_materi'],
+        'title' => $materi['judul'],
+        'description' => $ringkasan,
+        'content_body' => $materi['isi'],
+        'subject' => $materi['nama_mapel'],
+        'topic' => $materi['nama_topik'],
+        'level' => $level,
+        'duration_label' => ceil($jumlahKata / 150) . ' Menit Baca',
+        'author_name' => 'Tim EDUCA',
+        'pdf_url' => $pdfUrl,
     ];
 }
 
-function ambilMateri(int $id): array
+function cariMateri($id)
 {
-    $q = db()->prepare(SQL_MATERI . ' WHERE m.id_materi = ?');
-    $q->execute([$id]);
-    return $q->fetch() ?: gagal('Materi tidak ditemukan.', 404);
-}
+    $stmt = db()->prepare(queryMateri() . " WHERE materi.id_materi = ?");
+    $stmt->execute([$id]);
+    $materi = $stmt->fetch();
 
-// GET /api/materials?mapel=Fisika&cari=magnet  (kedua filter opsional)
-function daftarMateri(): never
-{
-    $syarat = [];
-    $nilai = [];
-    if (($mapel = teks($_GET, 'mapel')) !== '') {
-        $syarat[] = 'mp.nama_mapel = ?';
-        $nilai[] = $mapel;
+    if (!$materi) {
+        gagal('Materi tidak ditemukan.', 404);
     }
-    if (($cari = teks($_GET, 'cari')) !== '') {
-        $syarat[] = '(m.judul LIKE ? OR m.isi LIKE ? OR t.nama_topik LIKE ?)';
-        $pola = '%' . addcslashes($cari, '%_\\') . '%';
-        array_push($nilai, $pola, $pola, $pola);
+    return $materi;
+}
+
+function daftarMateri()
+{
+    $mapel = trim(ambilTeks($_GET, 'mapel'));
+    $cari = trim(ambilTeks($_GET, 'cari'));
+
+    $sql = queryMateri() . " WHERE 1=1";
+    $params = [];
+
+    if ($mapel != '') {
+        $sql .= " AND mata_pelajaran.nama_mapel = ?";
+        $params[] = $mapel;
+    }
+    if ($cari != '') {
+        $sql .= " AND (materi.judul LIKE ? OR materi.isi LIKE ? OR topik.nama_topik LIKE ?)";
+        $params[] = "%$cari%";
+        $params[] = "%$cari%";
+        $params[] = "%$cari%";
+    }
+    $sql .= " ORDER BY materi.id_materi DESC";
+
+    $stmt = db()->prepare($sql);
+    $stmt->execute($params);
+
+    $hasil = [];
+    foreach ($stmt->fetchAll() as $materi) {
+        $hasil[] = formatMateri($materi);
+    }
+    berhasil($hasil);
+}
+
+function detailMateri($id)
+{
+    $materi = cariMateri($id);
+    berhasil(formatMateri($materi));
+}
+
+function bukaPdf($id)
+{
+    $materi = cariMateri($id);
+    if (!$materi['file_pdf']) {
+        gagal('Materi ini belum punya PDF.', 404);
     }
 
-    $q = db()->prepare(SQL_MATERI
-        . ($syarat ? ' WHERE ' . implode(' AND ', $syarat) : '')
-        . ' ORDER BY m.id_materi DESC');
-    $q->execute($nilai);
-    kirim(['status' => 'ok', 'data' => array_map('formatMateri', $q->fetchAll())]);
-}
+    $folder = getenv('MATERI_DIR') ?: __DIR__ . '/../../Materi-12';
+    $file = $folder . '/' . $materi['file_pdf'];
 
-// GET /api/materials/{id}
-function detailMateri(int $id): never
-{
-    kirim(['status' => 'ok', 'data' => formatMateri(ambilMateri($id))]);
-}
-
-// GET /api/materials/{id}/pdf
-function pdfMateri(int $id): never
-{
-    $folder = realpath(getenv('MATERI_DIR') ?: __DIR__ . '/../../Materi-12');
-    $file = realpath($folder . '/' . ambilMateri($id)['file_pdf']);
-    // Pastikan file benar-benar berada di dalam folder materi.
-    if (!$folder || !$file || !is_file($file) || !str_starts_with($file, $folder . DIRECTORY_SEPARATOR)) {
+    if (strpos($materi['file_pdf'], '..') !== false || !is_file($file)) {
         gagal('File PDF tidak ditemukan.', 404);
     }
+
     header('Content-Type: application/pdf');
     header('Content-Length: ' . filesize($file));
     header('Content-Disposition: inline; filename="' . basename($file) . '"');
@@ -79,14 +109,16 @@ function pdfMateri(int $id): never
     exit;
 }
 
-// GET /api/mapel
-function daftarMapel(): never
+function daftarMapel()
 {
-    $data = db()->query('SELECT mp.id_mapel AS id, mp.nama_mapel AS nama, COUNT(m.id_materi) AS jumlah_materi
-        FROM mata_pelajaran mp
-        LEFT JOIN topik t ON t.id_mapel = mp.id_mapel
-        LEFT JOIN materi m ON m.id_topik = t.id_topik
-        GROUP BY mp.id_mapel, mp.nama_mapel
-        ORDER BY mp.nama_mapel')->fetchAll();
-    kirim(['status' => 'ok', 'data' => $data]);
+    $sql = "SELECT mata_pelajaran.id_mapel AS id, mata_pelajaran.nama_mapel AS nama,
+                COUNT(materi.id_materi) AS jumlah_materi
+            FROM mata_pelajaran
+            LEFT JOIN topik ON topik.id_mapel = mata_pelajaran.id_mapel
+            LEFT JOIN materi ON materi.id_topik = topik.id_topik
+            GROUP BY mata_pelajaran.id_mapel, mata_pelajaran.nama_mapel
+            ORDER BY mata_pelajaran.nama_mapel";
+
+    $stmt = db()->query($sql);
+    berhasil($stmt->fetchAll());
 }

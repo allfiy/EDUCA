@@ -1,6 +1,6 @@
 <?php
-// Mengirim jawaban JSON lalu berhenti.
-function kirim(array $data, int $status = 200): never
+
+function kirim($data, $status = 200)
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
@@ -8,13 +8,17 @@ function kirim(array $data, int $status = 200): never
     exit;
 }
 
-function gagal(string $pesan, int $status): never
+function berhasil($data, $status = 200)
+{
+    kirim(['status' => 'ok', 'data' => $data], $status);
+}
+
+function gagal($pesan, $status)
 {
     kirim(['status' => 'error', 'message' => $pesan], $status);
 }
 
-// Membaca JSON yang dikirim frontend.
-function inputJson(): array
+function ambilInput()
 {
     $data = json_decode(file_get_contents('php://input'), true);
     if (!is_array($data)) {
@@ -23,7 +27,10 @@ function inputJson(): array
     return $data;
 }
 
-function teks(array $data, string $kunci): string
+function ambilTeks($data, $nama)
 {
-    return is_string($data[$kunci] ?? null) ? trim($data[$kunci]) : '';
+    if (isset($data[$nama]) && is_string($data[$nama])) {
+        return $data[$nama];
+    }
+    return '';
 }

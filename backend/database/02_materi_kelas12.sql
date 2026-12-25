@@ -1,4 +1,3 @@
--- 22 materi kelas 12, diambil dari PDF di folder Materi-12.
 SET NAMES utf8mb4;
 START TRANSACTION;
 
@@ -15,7 +14,6 @@ INSERT IGNORE INTO mata_pelajaran (nama_mapel) VALUES
 ('Sejarah'),
 ('Sosiologi');
 
--- Akuntansi: Siklus Akuntansi Perusahaan Jasa
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Siklus Akuntansi Perusahaan Jasa' FROM mata_pelajaran WHERE nama_mapel = 'Akuntansi';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Siklus Akuntansi Perusahaan Jasa', 'Submateri 1: Dasar Akuntansi dan Analisis Transaksi
 Pengertian perusahaan jasa
@@ -57,7 +55,6 @@ Materi Ringkas Kelas 12 SMA
 
 Halaman 1', 'Akuntansi/Akuntansi_Materi_1_-_Siklus_Akuntansi_Perusahaan_Jasa.pdf');
 
--- Akuntansi: Penyesuaian dan Laporan Keuangan
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Penyesuaian dan Laporan Keuangan' FROM mata_pelajaran WHERE nama_mapel = 'Akuntansi';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Penyesuaian dan Laporan Keuangan', 'Submateri 1: Jurnal Penyesuaian
 Pengertian dan tujuan
@@ -102,7 +99,6 @@ Materi Ringkas Kelas 12 SMA
 
 Halaman 1', 'Akuntansi/Akuntansi_Materi_2_-_Penyesuaian_dan_Laporan_Keuangan.pdf');
 
--- Bahasa Inggris: Job Application Letter
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Job Application Letter' FROM mata_pelajaran WHERE nama_mapel = 'Bahasa Inggris';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Job Application Letter', 'Surat lamaran kerja (job application letter) adalah surat formal untuk melamar
 suatu posisi. Singkatan: S = subject, V1/V2/V3 = bentuk kata kerja, O = object.
@@ -155,7 +151,6 @@ Contoh: I would welcome the opportunity to discuss my application.
 Dear Mr./Ms. + [nama] → Yours sincerely
 Dear Sir or Madam → Yours faithfully', 'Bahasa Inggris/27_Bahasa_Inggris_Job_Application_Letter.pdf');
 
--- Bahasa Inggris: News Item and Passive Voice
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'News Item and Passive Voice' FROM mata_pelajaran WHERE nama_mapel = 'Bahasa Inggris';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'News Item and Passive Voice', 'News item adalah teks yang memberitakan peristiwa layak berita. Passive voice
 sering dipakai karena yang dipentingkan adalah peristiwa atau objeknya.
@@ -213,7 +208,6 @@ Contoh: The road was not repaired. Was the road repaired?
 S + said (that) + klausa (tense biasanya mundur satu)
 Contoh: "We are investigating," he said. → He said that they were investigating.', 'Bahasa Inggris/28_Bahasa_Inggris_News_Item_and_Passive_Voice.pdf');
 
--- Bahasa Indonesia: Ringkasan Bahasa Indonesia (Bagian 1)
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Ringkasan Bahasa Indonesia (Bagian 1)' FROM mata_pelajaran WHERE nama_mapel = 'Bahasa Indonesia';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Ringkasan Bahasa Indonesia (Bagian 1)', 'Pelajaran 1: Paragraf
 A. Pengertian
@@ -363,7 +357,6 @@ dan ketebalan.
 • Nilai buku: gambaran umum isi; dapat dibandingkan dengan karya lain.
 • Kesimpulan: layak atau tidaknya karya itu dibaca atau dinikmati.', 'Bahasa indonesia/Bahasa_Indonesia_Bagian_1.pdf');
 
--- Bahasa Indonesia: Ringkasan Bahasa Indonesia (Bagian 2)
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Ringkasan Bahasa Indonesia (Bagian 2)' FROM mata_pelajaran WHERE nama_mapel = 'Bahasa Indonesia';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Ringkasan Bahasa Indonesia (Bagian 2)', 'Pelajaran 6: Tabel dan Grafik
 A. Pengertian
@@ -476,7 +469,6 @@ berasal dari luar naskah, misalnya latar belakang pengarang dan kondisi
 masyarakat.
 Ciri khas pementasan: akting, kostum, dan dekorasi panggung.', 'Bahasa indonesia/Bahasa_Indonesia_Bagian_2.pdf');
 
--- Biologi: Reproduksi Sel
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Reproduksi Sel' FROM mata_pelajaran WHERE nama_mapel = 'Biologi';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Reproduksi Sel', 'Siklus sel
 Interfase terdiri atas G1 (tumbuh dan sintesis enzim), S (duplikasi DNA), dan G2
@@ -540,7 +532,6 @@ spermatosit sekunder
 
 spermatid → spermatozoa', 'Biologi/Reproduksi_Sel.pdf');
 
--- Fisika: Induksi Elektromagnetik
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Induksi Elektromagnetik' FROM mata_pelajaran WHERE nama_mapel = 'Fisika';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Induksi Elektromagnetik', 'Fluks magnetik
 Banyaknya garis medan magnet yang menembus suatu luasan.
@@ -617,7 +608,6 @@ berputar. Generator AC memakai cincin selip, generator DC memakai komutator
 ε = ε maks sin ωt
 ω = 2πf = 2π/T', 'Fisika/Induksi_Elektromagnetik.pdf');
 
--- Fisika: Induksi dan Gaya Magnet
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Induksi dan Gaya Magnet' FROM mata_pelajaran WHERE nama_mapel = 'Fisika';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Induksi dan Gaya Magnet', 'Medan magnet
 Daerah yang masih dipengaruhi gaya magnet. Garis medan keluar dari kutub utara
@@ -683,7 +673,6 @@ R = mv/(qB)
 T = 2πm/(qB)
 Heliks: R = m v sin θ / (qB)', 'Fisika/Induksi_Magnet.pdf');
 
--- Geografi: Interaksi Kota dan Pusat Pertumbuhan
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Interaksi Kota dan Pusat Pertumbuhan' FROM mata_pelajaran WHERE nama_mapel = 'Geografi';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Interaksi Kota dan Pusat Pertumbuhan', 'Penyebab interaksi antarwilayah
 Komplementaritas (saling melengkapi karena sumber daya berbeda); kesempatan
@@ -742,7 +731,6 @@ Timur).
 WPU D, Makassar: WP VIII (NTB, NTT, Sulawesi Selatan, Tenggara), WP IX (Sulawesi
 Tengah, Utara), WP X (Maluku, Irian Jaya).', 'Geografi/Interaksi_Kota_dan_Pusat_Pertumbuhan.pdf');
 
--- Geografi: Lokasi Industri dan Persebarannya
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Lokasi Industri dan Persebarannya' FROM mata_pelajaran WHERE nama_mapel = 'Geografi';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Lokasi Industri dan Persebarannya', 'Faktor penentu
 Bahan baku, modal, tenaga kerja, sumber tenaga, transportasi, pemasaran,
@@ -812,7 +800,6 @@ Bagi negara maju: mengurangi pencemaran, mendekati bahan baku dan pasar,
 upah murah. Bagi negara berkembang: alih teknologi, menyerap tenaga kerja,
 menumbuhkan usaha lain.', 'Geografi/Lokasi_Industri.pdf');
 
--- Kimia: Elektrolisis
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Elektrolisis' FROM mata_pelajaran WHERE nama_mapel = 'Kimia';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Elektrolisis', 'Sel elektrolisis
 Mengubah energi listrik menjadi energi kimia. Katode bermuatan negatif (reduksi),
@@ -868,7 +855,6 @@ Pada sel yang disusun seri, muatannya sama.
 w1/e1 = w2/e2
 mol1 × val1 = mol2 × val2', 'Kimia/Elektrolisis.pdf');
 
--- Kimia: Kimia Inti
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Kimia Inti' FROM mata_pelajaran WHERE nama_mapel = 'Kimia';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Kimia Inti', 'Lambang partikel
 Alfa = inti helium (massa 4, muatan +2). Beta = elektron (0, −1). Gamma (0, 0).
@@ -903,7 +889,6 @@ N0/8
 t
 0', 'Kimia/Kimia_Inti.pdf');
 
--- Kimia: Kimia Unsur
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Kimia Unsur' FROM mata_pelajaran WHERE nama_mapel = 'Kimia';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Kimia Unsur', 'Sifat keperiodikan
 Ke bawah dalam golongan bertambah: jari-jari, sifat reduktor, basa, dan logam. Ke
@@ -992,7 +977,6 @@ kromat, manganat, ferat, kuprat, argentat, zinkat, aurat, nikelat, platinat.
 Contoh: [Cu(NH3)4](NO3)2 = tetraaminatembaga(II) nitrat. K4[Fe(CN)6] = kalium
 heksasianoferat(II). Fe4[Fe(CN)6]3 = besi(III) heksasianoferat(II).', 'Kimia/Kimia_Unsur.pdf');
 
--- Matematika Peminatan: Fungsi, Komposisi, dan Invers
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Fungsi, Komposisi, dan Invers' FROM mata_pelajaran WHERE nama_mapel = 'Matematika Peminatan';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Fungsi, Komposisi, dan Invers', 'Fungsi dari A ke B adalah relasi yang memasangkan setiap anggota A dengan
 tepat satu anggota B. A disebut domain, B kodomain, dan himpunan hasilnya
@@ -1036,7 +1020,6 @@ f(x) = (ax + b)/(cx + d) → f⁻¹(x) = (−dx + b)/(cx − a)
 (f∘g)⁻¹ = g⁻¹∘f⁻¹
 Contoh: f(x) = (2x + 1)/(x − 3) → f⁻¹(x) = (3x + 1)/(x − 2), x ≠ 2.', 'Matematika Peminatan/Fungsi_Komposisi_dan_Invers.pdf');
 
--- Matematika Peminatan: Fungsi Kuadrat
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Fungsi Kuadrat' FROM mata_pelajaran WHERE nama_mapel = 'Matematika Peminatan';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Fungsi Kuadrat', 'Definisi
 f(x) = ax² + bx + c
@@ -1084,7 +1067,6 @@ bersinggungan
 
 tidak berpotongan', 'Matematika Peminatan/Fungsi_Kuadrat.pdf');
 
--- Matematika Wajib: Dimensi Tiga
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Dimensi Tiga' FROM mata_pelajaran WHERE nama_mapel = 'Matematika Wajib';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Dimensi Tiga', 'Kedudukan garis terhadap bidang
 Garis pada bidang: paling sedikit dua titik garis berada pada bidang (sehingga
@@ -1155,7 +1137,6 @@ tan θ = depan/samping
 Aturan sinus: a/sin α = b/sin β
 Aturan kosinus: x² = a² + b² − 2ab cos θ', 'Matematika Wajib/Dimensi_Tiga.pdf');
 
--- Matematika Wajib: Peluang
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Peluang' FROM mata_pelajaran WHERE nama_mapel = 'Matematika Wajib';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Peluang', 'Konsep dasar
 P(A) = n(A)/n(S)
@@ -1192,7 +1173,6 @@ saling lepas
 
 ada irisan: A∩B', 'Matematika Wajib/Peluang.pdf');
 
--- Sejarah: Perjuangan Mempertahankan Kemerdekaan
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Perjuangan Mempertahankan Kemerdekaan' FROM mata_pelajaran WHERE nama_mapel = 'Sejarah';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Perjuangan Mempertahankan Kemerdekaan', 'Submateri 1: Perjuangan Fisik
 Latar belakang
@@ -1235,7 +1215,6 @@ Materi Ringkas Kelas 12 SMA
 
 Halaman 1', 'Sejarah/Sejarah_Materi_1_-_Perjuangan_Mempertahankan_Kemerdekaan.pdf');
 
--- Sejarah: Perkembangan Demokrasi di Indonesia
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Perkembangan Demokrasi di Indonesia' FROM mata_pelajaran WHERE nama_mapel = 'Sejarah';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Perkembangan Demokrasi di Indonesia', 'Submateri 1: Periode Demokrasi Indonesia
 Pengertian demokrasi
@@ -1278,7 +1257,6 @@ Materi Ringkas Kelas 12 SMA
 
 Halaman 1', 'Sejarah/Sejarah_Materi_2_-_Perkembangan_Demokrasi_di_Indonesia.pdf');
 
--- Sosiologi: Perubahan Sosial
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Perubahan Sosial' FROM mata_pelajaran WHERE nama_mapel = 'Sosiologi';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Perubahan Sosial', 'Submateri 1: Konsep dan Bentuk Perubahan Sosial
 Pengertian
@@ -1320,7 +1298,6 @@ Materi Ringkas Kelas 12 SMA
 
 Halaman 1', 'Sosiologi/Sosiologi_Materi_1_-_Perubahan_Sosial.pdf');
 
--- Sosiologi: Globalisasi dan Ketimpangan Sosial
 INSERT INTO topik (id_mapel, nama_topik) SELECT id_mapel, 'Globalisasi dan Ketimpangan Sosial' FROM mata_pelajaran WHERE nama_mapel = 'Sosiologi';
 INSERT INTO materi (id_topik, judul, isi, file_pdf) VALUES (LAST_INSERT_ID(), 'Globalisasi dan Ketimpangan Sosial', 'Submateri 1: Globalisasi
 Pengertian

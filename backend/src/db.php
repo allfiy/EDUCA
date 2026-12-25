@@ -1,16 +1,24 @@
 <?php
-// Membuat koneksi database satu kali, lalu memakainya ulang.
-function db(bool $pilihDatabase = true): PDO
+
+function koneksiServer()
 {
-    static $koneksi = [];
-    if (!isset($koneksi[(int) $pilihDatabase])) {
-        $c = require __DIR__ . '/../config/database.php';
-        $dsn = "mysql:host={$c['host']};port={$c['port']};charset=utf8mb4"
-            . ($pilihDatabase ? ";dbname={$c['name']}" : '');
-        $koneksi[(int) $pilihDatabase] = new PDO($dsn, $c['user'], $c['password'], [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]);
+    $config = require __DIR__ . '/../config/database.php';
+    $dsn = "mysql:host=" . $config['host'] . ";port=" . $config['port'] . ";charset=utf8mb4";
+
+    $pdo = new PDO($dsn, $config['user'], $config['password']);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    return $pdo;
+}
+
+function db()
+{
+    static $pdo = null;
+
+    if ($pdo === null) {
+        $config = require __DIR__ . '/../config/database.php';
+        $pdo = koneksiServer();
+        $pdo->exec("USE `" . $config['name'] . "`");
     }
-    return $koneksi[(int) $pilihDatabase];
+    return $pdo;
 }

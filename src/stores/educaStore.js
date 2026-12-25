@@ -72,8 +72,6 @@ export function useEducaStore() {
     state.isLoggedIn = false;
   }
 
-  // Mengganti materi contoh dengan materi dari database.
-  // Progres dan bookmark belum punya tabel, jadi masih disimpan di browser.
   async function loadMaterials() {
     const materials = await educaApi.getMaterials();
     if (!materials) return;
