@@ -6,6 +6,7 @@ const initialState = loadLocalState();
 const state = reactive({
   ...initialState,
   backendConnected: false,
+  isLoggedIn: false,
   toasts: []
 });
 
@@ -43,6 +44,50 @@ export function useEducaStore() {
 
   async function initBackendCheck() {
     state.backendConnected = await educaApi.checkBackendHealth();
+    if (!state.backendConnected) return;
+    const [user] = await Promise.all([educaApi.getMe(), loadMaterials()]);
+    if (user) setLoggedInUser(user);
+  }
+
+  function setLoggedInUser({ id, name, email }) {
+    if (state.user.email !== email) {
+      state.user.avatar_url = `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(name)}`;
+      state.user.username = email.split('@')[0];
+    }
+    Object.assign(state.user, { id, name, email });
+    state.isLoggedIn = true;
+    persist();
+  }
+
+  async function login(email, kataSandi) {
+    setLoggedInUser(await educaApi.login(email, kataSandi));
+  }
+
+  async function register(nama, email, kataSandi) {
+    setLoggedInUser(await educaApi.register(nama, email, kataSandi));
+  }
+
+  async function logout() {
+    await educaApi.logout();
+    state.isLoggedIn = false;
+  }
+
+  async function loadMaterials() {
+    const materials = await educaApi.getMaterials();
+    if (!materials) return;
+    state.materials = materials.map((m, index) => {
+      const lama = state.materials.find((x) => x.id === m.id && x.title === m.title);
+      return {
+        ...m,
+        format: 'Teks',
+        is_recommended: index < 4,
+        is_bookmarked: lama?.is_bookmarked ?? false,
+        progress_percent: lama?.progress_percent ?? 0,
+        is_completed: lama?.is_completed ?? false,
+        last_opened_at: lama?.last_opened_at ?? null
+      };
+    });
+    persist();
   }
 
   async function toggleTheme() {
@@ -346,6 +391,10 @@ export function useEducaStore() {
     stats,
     unreadNotificationsCount,
     initBackendCheck,
+    login,
+    register,
+    logout,
+    loadMaterials,
     toggleTheme,
     setTheme,
     updateUserProfile,

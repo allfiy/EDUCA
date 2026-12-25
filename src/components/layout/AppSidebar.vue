@@ -58,20 +58,31 @@
         <Globe :size="17" />
         <span>Ke Halaman Publik</span>
       </RouterLink>
+      <button
+        v-if="store.state.isLoggedIn"
+        type="button"
+        class="btn btn-ghost btn-sm"
+        style="width: 100%; margin-top: 8px;"
+        @click="keluar"
+      >
+        <LogOut :size="16" /> Keluar
+      </button>
     </div>
   </aside>
 </template>
 
 <script setup>
-import { useRoute, RouterLink } from 'vue-router';
+import { useRoute, useRouter, RouterLink } from 'vue-router';
 import {
   LayoutDashboard,
   BookOpen,
   ClipboardList,
   MessagesSquare,
   UserRound,
-  Globe
+  Globe,
+  LogOut
 } from 'lucide-vue-next';
+import { useEducaStore } from '@/stores/educaStore';
 
 defineProps({
   isOpen: {
@@ -83,6 +94,17 @@ defineProps({
 defineEmits(['close']);
 
 const route = useRoute();
+const router = useRouter();
+const store = useEducaStore();
+
+async function keluar() {
+  try {
+    await store.logout();
+    router.push('/login');
+  } catch (error) {
+    store.showToast(error.message);
+  }
+}
 
 const navItems = [
   { label: 'Dashboard Siswa', to: '/dashboard', icon: LayoutDashboard },

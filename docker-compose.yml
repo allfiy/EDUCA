@@ -8,6 +8,19 @@ services:
       - "8081:80"
     volumes:
       - ./webserver/webfolder:/var/www/html
+      - ./backend:/var/www/backend:ro
+      - ./docs/erd:/var/www/erd:ro
+      - ./Materi-12:/var/www/materi:ro
+    environment:
+      DB_HOST: databaseserver
+      DB_PORT: 3306
+      DB_NAME: educa
+      DB_USER: root
+      DB_PASSWORD: educa123
+      ERD_DIR: /var/www/erd
+      MATERI_DIR: /var/www/materi
+    depends_on:
+      - databaseserver
     networks:
       - educa-network
 

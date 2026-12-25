@@ -36,7 +36,6 @@ async function requestPhpApi(endpoint, options = {}) {
     const response = await fetch(`${API_BASE}${endpoint}`, {
       headers: {
         'Content-Type': 'application/json',
-        'X-User-Id': '1',
         ...(options.headers || {})
       },
       signal: controller.signal,
@@ -57,7 +56,53 @@ async function requestPhpApi(endpoint, options = {}) {
   }
 }
 
+async function kirimAkun(endpoint, payload) {
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${endpoint}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch {
+    throw new Error('Server tidak bisa dihubungi. Pastikan Docker sudah berjalan.');
+  }
+  const res = await response.json().catch(() => null);
+  if (!response.ok || !res) {
+    throw new Error(res?.message || 'Server sedang bermasalah. Pastikan backend sudah berjalan.');
+  }
+  return res.data;
+}
+
 export const educaApi = {
+  login(email, kataSandi) {
+    return kirimAkun('/login', { email, kata_sandi: kataSandi });
+  },
+
+  register(nama, email, kataSandi) {
+    return kirimAkun('/register', { nama, email, kata_sandi: kataSandi });
+  },
+
+  logout() {
+    return kirimAkun('/logout', {});
+  },
+
+  async getMe() {
+    try {
+      return (await requestPhpApi('/me')).data;
+    } catch {
+      return null;
+    }
+  },
+
+  async getMaterials() {
+    try {
+      return (await requestPhpApi('/materials')).data;
+    } catch {
+      return null;
+    }
+  },
+
   async checkBackendHealth() {
     try {
       const res = await requestPhpApi('/health');

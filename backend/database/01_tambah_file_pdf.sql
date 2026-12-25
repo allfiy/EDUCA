@@ -1,0 +1,1 @@
+ALTER TABLE materi ADD COLUMN file_pdf VARCHAR(255) NULL AFTER isi;

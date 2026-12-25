@@ -26,6 +26,10 @@
       </section>
 
       <footer class="modal-footer">
+        <a v-if="material.pdf_url" :href="material.pdf_url" target="_blank" rel="noopener" class="btn btn-secondary">
+          <FileText :size="16" /> Buka PDF
+        </a>
+        <span v-else class="pdf-kosong">PDF belum tersedia</span>
         <button type="button" class="btn btn-secondary" @click="$emit('toggle-bookmark', material.id)">
           <Bookmark :size="16" :fill="material.is_bookmarked ? 'currentColor' : 'none'" />
           {{ material.is_bookmarked ? 'Tersimpan di Bookmark' : 'Simpan Bookmark' }}
@@ -45,7 +49,7 @@
 </template>
 
 <script setup>
-import { X, BookOpenText, Bookmark, CheckCircle2 } from 'lucide-vue-next';
+import { X, BookOpenText, Bookmark, FileText, CheckCircle2 } from 'lucide-vue-next';
 
 defineProps({
   material: { type: Object, default: null }
@@ -67,5 +71,6 @@ defineEmits(['close', 'toggle-bookmark', 'complete']);
 .reading-heading h3 { color: var(--text-primary); font-size: 1rem; }
 .material-content { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-sans); font-size: .92rem; line-height: 1.8; color: var(--text-primary); }
 .modal-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.pdf-kosong { align-self: center; font-size: .85rem; color: var(--text-muted); }
 @media (max-width: 600px) { .reading-content { padding: 14px; } .modal-footer { justify-content: stretch; } .modal-footer .btn { flex: 1 1 100%; } }
 </style>
