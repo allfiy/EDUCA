@@ -88,8 +88,8 @@
             {{ pesanError }}
           </p>
 
-          <button type="submit" class="tombol-masuk">
-            Masuk
+          <button type="submit" class="tombol-masuk" :disabled="sedangMasuk">
+            {{ sedangMasuk ? 'Memproses...' : 'Masuk' }}
             <ArrowRight :size="18" />
           </button>
         </form>
@@ -107,7 +107,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import {
   GraduationCap,
   BookOpenCheck,
@@ -121,6 +121,7 @@ import {
 import { useEducaStore } from '@/stores/educaStore'
 
 const store = useEducaStore()
+const router = useRouter()
 
 const email = ref('')
 const kataSandi = ref('')
@@ -128,12 +129,13 @@ const lihatSandi = ref(false)
 const emailDicek = ref(false)
 const sandiDicek = ref(false)
 const pesanError = ref('')
+const sedangMasuk = ref(false)
 
 const emailValid = computed(() =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())
 )
 
-function masuk() {
+async function masuk() {
   pesanError.value = ''
   emailDicek.value = true
   sandiDicek.value = true
@@ -143,7 +145,16 @@ function masuk() {
     return
   }
 
-  store.showToast('Login belum terhubung dengan sistem.')
+  sedangMasuk.value = true
+  try {
+    await store.login(email.value.trim(), kataSandi.value)
+    store.showToast(`Selamat datang, ${store.state.user.name}!`)
+    router.push('/dashboard')
+  } catch (error) {
+    pesanError.value = error.message
+  } finally {
+    sedangMasuk.value = false
+  }
 }
 </script>
 

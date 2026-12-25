@@ -26,6 +26,9 @@
       </section>
 
       <footer class="modal-footer">
+        <a v-if="material.pdf_url" :href="material.pdf_url" target="_blank" rel="noopener" class="btn btn-secondary">
+          <FileText :size="16" /> Buka PDF
+        </a>
         <button type="button" class="btn btn-secondary" @click="$emit('toggle-bookmark', material.id)">
           <Bookmark :size="16" :fill="material.is_bookmarked ? 'currentColor' : 'none'" />
           {{ material.is_bookmarked ? 'Tersimpan di Bookmark' : 'Simpan Bookmark' }}
@@ -45,7 +48,7 @@
 </template>
 
 <script setup>
-import { X, BookOpenText, Bookmark, CheckCircle2 } from 'lucide-vue-next';
+import { X, BookOpenText, Bookmark, FileText, CheckCircle2 } from 'lucide-vue-next';
 
 defineProps({
   material: { type: Object, default: null }
