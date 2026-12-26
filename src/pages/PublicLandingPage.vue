@@ -249,17 +249,19 @@ const isDark = computed(
   padding: 38px 42px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
-  background: var(--bg-surface);
+  background: linear-gradient(125deg, #10234b 0%, #2455c7 100%);
+  border-color: transparent;
 }
 
 .eyebrow {
-  color: var(--accent-primary);
+  color: #dbeafe;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
 
 .about h2 {
+  color: #ffffff;
   margin: 12px 0 0;
   font-size: 1.8rem;
   line-height: 1.2;
@@ -267,7 +269,7 @@ const isDark = computed(
 
 .about > p {
   margin: 0;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.88);
   line-height: 1.65;
 }
 

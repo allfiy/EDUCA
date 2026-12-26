@@ -32,7 +32,7 @@
       </div>
     </section>
 
-    <!-- 4 Key Statistics -->
+    <!-- 3 Key Statistics -->
     <section class="stats-grid">
       <StatCard
         :icon="BookCheck"
@@ -60,15 +60,6 @@
         badge="Forum"
         badge-tone="blue"
         tone="sky"
-      />
-      <StatCard
-        :icon="Sparkles"
-        label="Total XP"
-        :value="stats.totalXp.toLocaleString('id-ID')"
-        :subtext="`Level ${Math.floor(stats.totalXp / 500) + 1} • Scholar`"
-        badge="XP"
-        badge-tone="amber"
-        tone="amber"
       />
     </section>
 
@@ -156,10 +147,10 @@
             >
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                 <span class="badge badge-blue">{{ mat.subject }}</span>
-                <span style="font-size: 0.74rem; color: var(--text-muted);">{{ mat.format }}</span>
+                <span class="badge badge-slate">{{ ['Persiapan TKA', 'TKA'].includes(mat.level) ? 'Persiapan TKA' : 'Kelas 12' }}</span>
               </div>
               <div class="rec-title">{{ mat.title }}</div>
-              <div class="rec-meta">{{ mat.duration_label }}</div>
+              
             </div>
           </div>
         </section>
@@ -195,7 +186,7 @@
           <div class="section-head">
             <div>
               <h3>Jadwal Belajar Mingguan</h3>
-              <p class="section-desc">Klik status untuk menandai sesi selesai (+25 XP)</p>
+              <p class="section-desc">Klik status untuk menandai sesi selesai</p>
             </div>
             <CalendarDays :size="18" style="color: var(--accent-primary);" />
           </div>
@@ -243,7 +234,6 @@ import {
   BookCheck,
   ClipboardCheck,
   MessagesSquare,
-  Sparkles,
   CalendarDays,
   CheckCircle2,
   Circle
@@ -364,7 +354,7 @@ function formatDate(iso) {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 

@@ -37,8 +37,7 @@
           <span class="badge badge-green">Hasil Nilai Otomatis</span>
           <h3 style="font-size: 1.35rem; margin-top: 6px;">Skor Akhir: {{ attemptResult.score }} / 100</h3>
           <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
-            Akurasi {{ attemptResult.accuracy }}% • Durasi {{ formatDuration(attemptResult.duration_seconds) }} •
-            <strong>+{{ attemptResult.xp_earned }} XP</strong>
+            Akurasi {{ attemptResult.accuracy }}% • Durasi {{ formatDuration(attemptResult.duration_seconds) }}
           </p>
         </div>
         <button type="button" class="btn btn-primary" @click="$emit('retry', pkg)">

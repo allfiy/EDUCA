@@ -206,6 +206,7 @@ async function masuk() {
 }
 
 .intro-content h1 {
+  color: #ffffff;
   margin: 20px 0;
   font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1.15;

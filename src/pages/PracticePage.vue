@@ -69,7 +69,6 @@
           <div class="tryout-meta">
             <div><FileQuestion :size="16" /> <strong>{{ tryoutAkbar.question_count }} Soal</strong> Pilihan Ganda A–E</div>
             <div><Clock :size="16" /> <strong>{{ tryoutAkbar.duration_minutes }} Menit</strong> Durasi Pengerjaan</div>
-            <div><Sparkles :size="16" /> <strong>+{{ tryoutAkbar.xp_reward }} XP</strong> Reward Maksimal</div>
           </div>
         </div>
 
@@ -263,7 +262,6 @@ import {
   Target,
   FileQuestion,
   Clock,
-  Sparkles,
   Play,
   ListChecks,
   Search,

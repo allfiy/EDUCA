@@ -1,6 +1,4 @@
-import { initialSeedState } from './mockData';
-
-const STORAGE_KEY = 'educa_app_state_v1';
+import { initialState } from './initialState';
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 function clone(val) {
@@ -8,25 +6,12 @@ function clone(val) {
 }
 
 export function loadLocalState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      const seeded = clone(initialSeedState);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-      return seeded;
-    }
-    return JSON.parse(raw);
-  } catch {
-    return clone(initialSeedState);
-  }
+  return clone(initialState);
 }
 
-export function saveLocalState(state) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // ignore storage quota errors
-  }
+// Data persistence belongs to the PHP API and database, not browser storage.
+export function saveLocalState() {
+  // Intentionally empty: no localStorage or simulated persistence.
 }
 
 async function requestPhpApi(endpoint, options = {}) {

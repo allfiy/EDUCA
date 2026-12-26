@@ -50,14 +50,6 @@
     </div>
 
     <div class="sidebar-footer">
-      <RouterLink
-        to="/publik"
-        class="sidebar-public-btn"
-        @click="$emit('close')"
-      >
-        <Globe :size="17" />
-        <span>Ke Halaman Publik</span>
-      </RouterLink>
       <button
         v-if="store.state.isLoggedIn"
         type="button"
@@ -78,8 +70,6 @@ import {
   BookOpen,
   ClipboardList,
   MessagesSquare,
-  UserRound,
-  Globe,
   LogOut
 } from 'lucide-vue-next';
 import { useEducaStore } from '@/stores/educaStore';
@@ -110,8 +100,7 @@ const navItems = [
   { label: 'Dashboard Siswa', to: '/dashboard', icon: LayoutDashboard },
   { label: 'Pustaka Materi', to: '/materi', icon: BookOpen },
   { label: 'Latihan Soal', to: '/latihan', icon: ClipboardList },
-  { label: 'Forum Diskusi', to: '/forum', icon: MessagesSquare },
-  { label: 'Profil & Catatan', to: '/profil', icon: UserRound }
+  { label: 'Forum Diskusi', to: '/forum', icon: MessagesSquare }
 ];
 
 function isActive(path) {
