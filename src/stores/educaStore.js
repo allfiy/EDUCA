@@ -19,7 +19,6 @@ function persist() {
     questionsByPackage: state.questionsByPackage,
     quizAttempts: state.quizAttempts,
     discussions: state.discussions,
-    contributors: state.contributors,
     notes: state.notes,
     notifications: state.notifications
   });
@@ -121,12 +120,11 @@ export function useEducaStore() {
     if (!item) return;
     item.is_completed = !item.is_completed;
     if (item.is_completed) {
-      state.user.total_xp += 25;
       state.user.daily_completed_minutes = Math.min(
         state.user.daily_target_minutes + 60,
         state.user.daily_completed_minutes + 20
       );
-      showToast(`Jadwal "${item.topic}" selesai! +25 XP`);
+      showToast(`Jadwal "${item.topic}" selesai`);
     }
     persist();
     await educaApi.toggleSchedule(scheduleId);
@@ -151,9 +149,8 @@ export function useEducaStore() {
     mat.progress_percent = 100;
     mat.last_opened_at = new Date().toISOString();
     if (!wasCompleted) {
-      state.user.total_xp += 40;
       state.user.daily_completed_minutes += 15;
-      showToast(`Materi "${mat.title}" ditandai selesai! +40 XP`);
+      showToast(`Materi "${mat.title}" ditandai selesai`);
     } else {
       showToast('Materi sudah ditandai selesai');
     }
@@ -187,7 +184,6 @@ export function useEducaStore() {
     const total = questions.length || 1;
     const accuracy = Math.round((correct / total) * 100);
     const score = accuracy;
-    const xpEarned = Math.max(25, Math.round(correct * 14));
 
     const attempt = {
       id: Date.now(),
@@ -202,14 +198,12 @@ export function useEducaStore() {
       wrong_count: wrong,
       blank_count: blank,
       duration_seconds: durationSeconds,
-      xp_earned: xpEarned,
       completed_at: new Date().toISOString(),
       answers: { ...answers },
       flagged: { ...flagged }
     };
 
     state.quizAttempts.unshift(attempt);
-    state.user.total_xp += xpEarned;
     state.user.daily_completed_minutes += Math.max(10, Math.round(durationSeconds / 60));
     persist();
 
@@ -220,7 +214,7 @@ export function useEducaStore() {
       duration_seconds: durationSeconds
     });
 
-    showToast(`Simulasi selesai! Skor ${score} (+${xpEarned} XP)`);
+    showToast(`Simulasi selesai! Skor ${score}`);
     return attempt;
   }
 
@@ -231,7 +225,6 @@ export function useEducaStore() {
       author_name: state.user.name,
       author_avatar: state.user.avatar_url,
       author_level: state.user.education_level,
-      author_xp: state.user.total_xp,
       title,
       body,
       subject,
@@ -245,10 +238,9 @@ export function useEducaStore() {
       replies: []
     };
     state.discussions.unshift(newDisc);
-    state.user.total_xp += 20;
     persist();
     await educaApi.createDiscussion({ title, body, subject, level, tags });
-    showToast('Pertanyaan berhasil dipublikasikan! +20 XP');
+    showToast('Pertanyaan berhasil dipublikasikan!');
     return newDisc;
   }
 
@@ -269,10 +261,9 @@ export function useEducaStore() {
     };
     disc.replies.push(reply);
     disc.is_solved = true;
-    state.user.total_xp += 15;
     persist();
     await educaApi.replyDiscussion(discussionId, { body });
-    showToast('Jawaban terkirim! +15 XP');
+    showToast('Jawaban terkirim!');
   }
 
   async function toggleDiscussionLike(discussionId) {
@@ -361,7 +352,6 @@ export function useEducaStore() {
       totalMaterials: state.materials.length,
       quizzesCompleted,
       activeDiscussions,
-      totalXp: state.user.total_xp,
       avgScore,
       highestAccuracy
     };

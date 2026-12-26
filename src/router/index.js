@@ -1,7 +1,8 @@
-﻿import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 import DashboardPage from '@/pages/DashboardPage.vue';
 import MaterialsPage from '@/pages/MaterialsPage.vue';
+import MaterialReaderPage from '@/pages/MaterialReaderPage.vue';
 import PracticePage from '@/pages/PracticePage.vue';
 import ForumPage from '@/pages/ForumPage.vue';
 import ProfileNotesPage from '@/pages/ProfileNotesPage.vue';
@@ -27,6 +28,7 @@ const routes = [
         component: MaterialsPage,
         meta: { title: 'Pustaka Materi â€” EDUCA' }
       },
+      { path: 'materi/:id', name: 'MaterialReader', component: MaterialReaderPage, meta: { title: 'Baca Materi - EDUCA' } },
       {
         path: 'latihan',
         name: 'Practice',
@@ -43,7 +45,7 @@ const routes = [
         path: 'profil',
         name: 'Profile',
         component: ProfileNotesPage,
-        meta: { title: 'Profil & Catatan â€” EDUCA' }
+        meta: { title: 'Profil & Pengaturan — EDUCA' }
       }
     ]
   },

@@ -44,7 +44,6 @@
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
             <h3 style="font-size: 1.35rem;">{{ state.user.name }}</h3>
             <span class="badge badge-blue">{{ state.user.education_level }}</span>
-            <span class="badge badge-amber">{{ state.user.total_xp }} XP</span>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
             {{ state.user.email }} • @{{ state.user.username }}

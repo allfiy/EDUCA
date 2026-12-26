@@ -3,7 +3,7 @@
     <div class="material-top">
       <div class="material-badges">
         <span class="badge badge-blue">{{ material.subject }}</span>
-        <span class="badge badge-slate">{{ material.level }}</span>
+        <span class="badge badge-slate">{{ material.level === 'Persiapan TKA' || material.level === 'TKA' ? 'Persiapan TKA' : 'Kelas 12' }}</span>
       </div>
       <button
         type="button"
@@ -17,8 +17,7 @@
     </div>
 
     <div class="material-reading-row">
-      <span class="reading-pill"><BookOpenText :size="14" /> Materi Teks</span>
-      <span class="material-duration">{{ material.duration_label }}</span>
+      <span v-if="material.page_count || material.pages" class="material-pages">{{ material.page_count || material.pages }} Halaman</span>
     </div>
 
     <h3 class="material-title">{{ material.title }}</h3>
@@ -37,7 +36,7 @@
     </div>
 
     <div class="material-footer">
-      <span class="material-author">{{ material.author_name }}</span>
+      <span class="material-category">{{ material.level === 'Persiapan TKA' || material.level === 'TKA' ? 'Persiapan TKA' : 'Materi Kelas 12' }}</span>
       <button type="button" class="btn btn-primary btn-sm" @click="$emit('open', material)">
         Baca Materi <ArrowRight :size="14" />
       </button>
@@ -46,7 +45,7 @@
 </template>
 
 <script setup>
-import { Bookmark, BookOpenText, ArrowRight } from 'lucide-vue-next';
+import { Bookmark, ArrowRight } from 'lucide-vue-next';
 
 defineProps({
   material: { type: Object, required: true }
@@ -62,13 +61,12 @@ defineEmits(['open', 'toggle-bookmark']);
 .bookmark-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .16s ease; }
 .bookmark-btn:hover, .bookmark-btn.active { color: var(--accent-primary); border-color: var(--accent-primary); background: var(--accent-primary-soft); }
 .material-reading-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .78rem; }
-.reading-pill { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: rgba(16,185,129,.12); color: #059669; }
-.material-duration { color: var(--text-muted); }
+.material-pages { color: var(--text-muted); font-size: .78rem; font-weight: 600; }
 .material-title { font-size: 1rem; font-weight: 700; line-height: 1.4; }
 .material-desc { font-size: .84rem; color: var(--text-secondary); line-height: 1.55; flex: 1; }
 .material-progress .progress-label { display: flex; justify-content: space-between; font-size: .75rem; margin-bottom: 5px; color: var(--text-muted); }
 .material-progress strong { color: var(--accent-primary); }
 .material-progress strong.completed { color: var(--accent-success); }
 .material-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border-color); }
-.material-author { font-size: .77rem; color: var(--text-muted); font-weight: 500; }
+.material-category { font-size: .77rem; color: var(--text-muted); font-weight: 500; }
 </style>

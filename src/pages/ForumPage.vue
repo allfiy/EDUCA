@@ -114,7 +114,7 @@
 
             <!-- Add Answer Form -->
             <form class="reply-form" @submit.prevent="submitReply">
-              <label class="field-label" for="reply-box">Tulis Jawaban atau Komentar Kamu (+15 XP)</label>
+              <label class="field-label" for="reply-box">Tulis Jawaban atau Komentar Kamu</label>
               <textarea
                 id="reply-box"
                 v-model="replyText"
@@ -229,46 +229,6 @@
         </template>
       </div>
 
-      <!-- Right Sidebar: Topik Populer & Informasi Kontributor -->
-      <aside class="forum-side">
-        <section class="card">
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-            <Flame :size="18" style="color: var(--accent-warning);" />
-            <h3 style="font-size: 1rem;">Topik Diskusi Populer</h3>
-          </div>
-          <div class="popular-topics">
-            <button
-              v-for="topic in popularTopics"
-              :key="topic.tag"
-              type="button"
-              class="topic-item"
-              :class="{ active: activeTag === topic.tag }"
-              @click="toggleTag(topic.tag)"
-            >
-              <span>#{{ topic.tag }}</span>
-              <span class="badge badge-slate">{{ topic.count }} diskusi</span>
-            </button>
-          </div>
-        </section>
-
-        <section class="card">
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-            <Trophy :size="18" style="color: var(--accent-primary);" />
-            <h3 style="font-size: 1rem;">Kontributor Teraktif</h3>
-          </div>
-          <div class="contributors-list">
-            <div v-for="(c, idx) in state.contributors" :key="c.id" class="contributor-row">
-              <span class="rank-num">#{{ idx + 1 }}</span>
-              <img :src="c.avatar_url" :alt="c.name" class="disc-avatar-sm" />
-              <div style="flex: 1; min-width: 0;">
-                <div style="font-size: 0.85rem; font-weight: 700;">{{ c.name }}</div>
-                <div style="font-size: 0.74rem; color: var(--text-muted);">{{ c.answers }} jawaban • {{ c.level }}</div>
-              </div>
-              <span class="badge badge-blue">{{ c.xp }} XP</span>
-            </div>
-          </div>
-        </section>
-      </aside>
     </div>
 
     <!-- Modal Buat Pertanyaan Baru -->
@@ -333,7 +293,7 @@
 
           <div style="display: flex; justify-content: flex-end; gap: 10px;">
             <button type="button" class="btn btn-secondary" @click="showAskModal = false">Batal</button>
-            <button type="submit" class="btn btn-primary">Publikasikan (+20 XP)</button>
+            <button type="submit" class="btn btn-primary">Publikasikan Pertanyaan</button>
           </div>
         </form>
       </div>
@@ -350,8 +310,6 @@ import {
   ThumbsUp,
   MessageSquare,
   Eye,
-  Flame,
-  Trophy,
   ArrowLeft,
   Send,
   CheckCircle2,
@@ -366,7 +324,6 @@ const { state } = store;
 const searchQuery = ref('');
 const selectedSubject = ref('Semua');
 const statusFilter = ref('all');
-const activeTag = ref('');
 const selectedDiscussionId = ref(null);
 const showAskModal = ref(false);
 const replyText = ref('');
@@ -402,18 +359,7 @@ const subjects = computed(() => {
   return Array.from(set);
 });
 
-const popularTopics = computed(() => {
-  const counts = new Map();
-  state.discussions.forEach((d) => {
-    (d.tags || []).forEach((tag) => {
-      counts.set(tag, (counts.get(tag) || 0) + 1);
-    });
-  });
-  return Array.from(counts.entries())
-    .map(([tag, count]) => ({ tag, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 6);
-});
+
 
 const selectedDiscussion = computed(() =>
   state.discussions.find((d) => d.id === selectedDiscussionId.value) || null
@@ -431,10 +377,6 @@ const filteredDiscussions = computed(() => {
     list = list.filter((d) => d.is_solved);
   } else if (statusFilter.value === 'popular') {
     list.sort((a, b) => (b.likes_count + b.replies.length * 2) - (a.likes_count + a.replies.length * 2));
-  }
-
-  if (activeTag.value) {
-    list = list.filter((d) => (d.tags || []).includes(activeTag.value));
   }
 
   const q = searchQuery.value.trim().toLowerCase();
@@ -455,10 +397,7 @@ function openDiscussion(d) {
   selectedDiscussionId.value = d.id;
 }
 
-function toggleTag(tag) {
-  selectedDiscussionId.value = null;
-  activeTag.value = activeTag.value === tag ? '' : tag;
-}
+
 
 async function submitQuestion() {
   const tags = askForm.tagsText
@@ -514,7 +453,7 @@ onMounted(() => {
 
 .forum-layout {
   display: grid;
-  grid-template-columns: 1.75fr 0.85fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -692,11 +631,6 @@ onMounted(() => {
 }
 
 .popular-topics,
-.contributors-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 
 .topic-item {
   display: flex;
