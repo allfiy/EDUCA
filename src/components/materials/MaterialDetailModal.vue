@@ -9,7 +9,9 @@
           </div>
           <h2 class="material-title">{{ material.title }}</h2>
           <p class="material-meta">{{ material.level === 'Persiapan TKA' || material.level === 'TKA' ? 'Persiapan TKA' : 'Materi Kelas 12' }}</p>
-          <p class="material-description">{{ material.description }}</p>
+          <p class="material-description">
+            Materi tersedia dalam teks terstruktur. Klik “Buka Materi” untuk membaca isi lengkapnya.
+          </p>
         </div>
         <button type="button" class="icon-btn close-btn" aria-label="Tutup materi" @click="$emit('close')">
           <X :size="18" />
@@ -19,12 +21,23 @@
       <section class="reading-content">
         <div class="reading-heading">
           <BookOpenText :size="20" />
-          <h3>Ringkasan Materi</h3>
+          <h3>Isi Materi</h3>
         </div>
-        <div class="material-content">{{ material.summary || material.description || 'Ringkasan materi belum tersedia.' }}</div>
+        <div class="material-content">
+          Tekan tombol “Buka Materi” untuk membaca teks lengkap yang sudah dibagi per bagian.
+        </div>
       </section>
 
       <footer class="modal-footer">
+        <a
+          v-if="material.pdf_url"
+          class="btn btn-secondary"
+          :href="material.pdf_url"
+          target="_blank"
+          rel="noopener"
+        >
+          <FileText :size="16" /> Buka PDF Sumber
+        </a>
         <button type="button" class="btn btn-secondary" @click="$emit('toggle-bookmark', material.id)">
           <Bookmark :size="16" :fill="material.is_bookmarked ? 'currentColor' : 'none'" />
           {{ material.is_bookmarked ? 'Tersimpan di Bookmark' : 'Simpan Bookmark' }}
@@ -47,7 +60,7 @@
 </template>
 
 <script setup>
-import { X, BookOpenText, Bookmark, CheckCircle2 } from 'lucide-vue-next';
+import { X, BookOpenText, Bookmark, CheckCircle2, FileText } from 'lucide-vue-next';
 
 defineProps({
   material: { type: Object, default: null }

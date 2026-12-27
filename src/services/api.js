@@ -88,6 +88,14 @@ export const educaApi = {
     }
   },
 
+  async getMaterial(materialId) {
+    try {
+      return (await requestPhpApi(`/materials/${materialId}`)).data;
+    } catch {
+      return null;
+    }
+  },
+
   async checkBackendHealth() {
     try {
       const res = await requestPhpApi('/health');

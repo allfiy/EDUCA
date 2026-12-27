@@ -1,11 +1,13 @@
+
 services:
   webserver:
     build:
       context: ./webserver
       dockerfile: Dockerfile
     container_name: educa-webserver
+    restart: unless-stopped
     ports:
-      - "8081:80"
+      - "80:80"
     volumes:
       - ./webserver/webfolder:/var/www/html
       - ./backend:/var/www/backend:ro
@@ -15,39 +17,50 @@ services:
       DB_HOST: databaseserver
       DB_PORT: 3306
       DB_NAME: educa
-      DB_USER: root
-      DB_PASSWORD: educa123
+      DB_USER: educa_app
+      DB_PASSWORD: ${MARIADB_PASSWORD}
       ERD_DIR: /var/www/erd
       MATERI_DIR: /var/www/materi
     depends_on:
-      - databaseserver
+      databaseserver:
+        condition: service_healthy
     networks:
       - educa-network
 
   databaseserver:
-    image: mariadb:latest
+    image: mariadb:11.4
     container_name: databaseserver
-    restart: always
-    environment:
-      MARIADB_ROOT_PASSWORD: educa123
+    restart: unless-stopped
+    env_file:
+      - .env
     ports:
       - "3307:3306"
     volumes:
       - educa-db-data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 10
     networks:
       - educa-network
 
   phpmyadmin:
-    image: phpmyadmin:latest
+    image: phpmyadmin:5.2
     container_name: educa-phpmyadmin
-    restart: always
+    restart: unless-stopped
     ports:
       - "8082:80"
     environment:
       PMA_HOST: databaseserver
       PMA_PORT: 3306
     depends_on:
-      - databaseserver
+      databaseserver:
+        condition: service_healthy
     networks:
       - educa-network
 

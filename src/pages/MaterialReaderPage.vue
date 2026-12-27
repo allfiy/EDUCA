@@ -11,8 +11,23 @@
       </div>
       <h1>{{ material.title }}</h1>
       <p class="reader-description">{{ material.description }}</p>
-      <div class="reader-content">{{ material.content_body || 'Isi materi belum tersedia dari server.' }}</div>
+      <div v-if="material.sections?.length" class="reader-sections">
+        <section v-for="section in material.sections" :key="section.title" class="reader-section">
+          <h2>{{ section.title }}</h2>
+          <div class="reader-section-content">{{ section.content }}</div>
+        </section>
+      </div>
+      <div v-else class="reader-content">{{ material.content_body || 'Isi materi belum tersedia dari server.' }}</div>
       <div class="reader-actions">
+        <a
+          v-if="material.pdf_url"
+          class="btn btn-secondary"
+          :href="material.pdf_url"
+          target="_blank"
+          rel="noopener"
+        >
+          <FileText :size="16" /> Buka PDF Sumber
+        </a>
         <button type="button" class="btn btn-secondary" @click="store.toggleBookmark(material.id)">
           <Bookmark :size="16" /> {{ material.is_bookmarked ? 'Hapus Bookmark' : 'Simpan Bookmark' }}
         </button>
@@ -32,19 +47,35 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { ArrowLeft, Bookmark, BookOpen, CheckCircle2 } from 'lucide-vue-next';
+import { ArrowLeft, Bookmark, BookOpen, CheckCircle2, FileText } from 'lucide-vue-next';
 import { useEducaStore } from '@/stores/educaStore';
+import { educaApi } from '@/services/api';
 
 const route = useRoute();
 const router = useRouter();
 const store = useEducaStore();
-const material = computed(() => store.state.materials.find((item) => String(item.id) === String(route.params.id)) || null);
+const material = ref(null);
 
 onMounted(async () => {
-  if (!material.value) await store.loadMaterials();
-  if (material.value) store.openMaterial(material.value.id);
+  const id = route.params.id;
+  let cached = store.state.materials.find((item) => String(item.id) === String(id));
+
+  if (!cached) {
+    await store.loadMaterials();
+    cached = store.state.materials.find((item) => String(item.id) === String(id));
+  }
+
+  if (!cached) return;
+
+  material.value = cached;
+  store.openMaterial(cached.id);
+
+  const detail = await educaApi.getMaterial(cached.id);
+  if (detail) {
+    material.value = { ...cached, ...detail };
+  }
 });
 
 function markComplete() {
@@ -60,6 +91,10 @@ function markComplete() {
 .reader-card h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; }
 .reader-description { color: var(--text-secondary); line-height: 1.7; margin-top: 12px; }
 .reader-content { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-color); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-primary); font-size: 1rem; line-height: 1.9; }
+.reader-sections { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-color); display: grid; gap: 28px; }
+.reader-section { display: grid; gap: 12px; }
+.reader-section h2 { font-size: 1.18rem; line-height: 1.4; }
+.reader-section-content { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-primary); font-size: 1rem; line-height: 1.9; }
 .reader-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 28px; }
 .reader-empty { display: grid; justify-items: center; gap: 12px; padding: 48px 24px; text-align: center; }
 .reader-empty p { max-width: 520px; color: var(--text-secondary); }
