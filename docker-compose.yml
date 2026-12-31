@@ -7,7 +7,7 @@ services:
     container_name: educa-webserver
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "8080:80"
     volumes:
       - ./webserver/webfolder:/var/www/html
       - ./backend:/var/www/backend:ro
@@ -37,6 +37,8 @@ services:
       - "3307:3306"
     volumes:
       - educa-db-data:/var/lib/mysql
+      - ./docs/erd/educa.sql:/docker-entrypoint-initdb.d/educa.sql:ro
+      - ./backend/database/migrations/002_fitur_pelajar.sql:/docker-entrypoint-initdb.d/zz_002_fitur_pelajar.sql:ro
     healthcheck:
       test:
         - CMD

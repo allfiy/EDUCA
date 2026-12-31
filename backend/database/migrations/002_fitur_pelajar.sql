@@ -1,0 +1,55 @@
+CREATE TABLE IF NOT EXISTS profil_pelajar (
+  id_pelajar INT UNSIGNED NOT NULL PRIMARY KEY,
+  pendidikan VARCHAR(100) NOT NULL DEFAULT 'SMA Kelas 12',
+  fokus_belajar VARCHAR(150) NOT NULL DEFAULT 'Persiapan TKA',
+  target_belajar VARCHAR(255) NOT NULL DEFAULT '',
+  target_harian SMALLINT UNSIGNED NOT NULL DEFAULT 90,
+  target_latihan SMALLINT UNSIGNED NOT NULL DEFAULT 5,
+  tema ENUM('light','dark') NOT NULL DEFAULT 'light',
+  notifikasi_harian TINYINT(1) NOT NULL DEFAULT 1,
+  notifikasi_forum TINYINT(1) NOT NULL DEFAULT 1,
+  CONSTRAINT fk_profil_pelajar FOREIGN KEY (id_pelajar) REFERENCES pelajar(id_pelajar) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS jadwal_belajar (
+  id_jadwal BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  id_pelajar INT UNSIGNED NOT NULL,
+  topik VARCHAR(200) NOT NULL,
+  waktu_belajar DATETIME NULL,
+  selesai TINYINT(1) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_jadwal_pelajar FOREIGN KEY (id_pelajar) REFERENCES pelajar(id_pelajar) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS catatan_pelajar (
+  id_catatan BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  id_pelajar INT UNSIGNED NOT NULL,
+  judul VARCHAR(200) NOT NULL,
+  mata_pelajaran VARCHAR(100) NOT NULL,
+  isi LONGTEXT NOT NULL,
+  waktu_dibuat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  waktu_diperbarui DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_catatan_pelajar FOREIGN KEY (id_pelajar) REFERENCES pelajar(id_pelajar) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS suka_diskusi (
+  id_pelajar INT UNSIGNED NOT NULL,
+  id_diskusi INT UNSIGNED NOT NULL,
+  waktu_dibuat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_pelajar, id_diskusi),
+  CONSTRAINT fk_suka_pelajar FOREIGN KEY (id_pelajar) REFERENCES pelajar(id_pelajar) ON DELETE CASCADE,
+  CONSTRAINT fk_suka_diskusi FOREIGN KEY (id_diskusi) REFERENCES diskusi(id_diskusi) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS notifikasi_pelajar (
+  id_notifikasi BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  id_pelajar INT UNSIGNED NOT NULL,
+  judul VARCHAR(200) NOT NULL,
+  pesan TEXT NOT NULL,
+  rute_tujuan VARCHAR(255) NULL,
+  sudah_dibaca TINYINT(1) NOT NULL DEFAULT 0,
+  waktu_dibuat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_notifikasi_pelajar FOREIGN KEY (id_pelajar) REFERENCES pelajar(id_pelajar) ON DELETE CASCADE
+);
+
+ALTER TABLE riwayat_materi ADD COLUMN IF NOT EXISTS progress_persen TINYINT UNSIGNED NOT NULL DEFAULT 0;
+ALTER TABLE riwayat_materi ADD COLUMN IF NOT EXISTS selesai TINYINT(1) NOT NULL DEFAULT 0;

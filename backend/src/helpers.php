@@ -34,3 +34,10 @@ function ambilTeks($data, $nama)
     }
     return '';
 }
+
+function teksWajib($input, $nama, $maks = 255)
+{
+    $nilai = trim(ambilTeks($input, $nama));
+    if ($nilai === '' || strlen($nilai) > $maks) gagal("{$nama} wajib diisi dan terlalu panjang.", 422);
+    return $nilai;
+}

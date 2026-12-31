@@ -8,10 +8,12 @@ import ForumPage from '@/pages/ForumPage.vue';
 import ProfileNotesPage from '@/pages/ProfileNotesPage.vue';
 import PublicLandingPage from '@/pages/PublicLandingPage.vue';
 import LoginView from '@/pages/LoginView.vue';
+import RegisterView from '@/pages/RegisterView.vue';
 
 const routes = [
   { path: '/', name: 'PublicLanding', component: PublicLandingPage, meta: { title: 'EDUCA - Teman Belajar' } },
   { path: '/login', name: 'Login', component: LoginView, meta: { title: 'Masuk - EDUCA' } },
+  { path: '/register', name: 'Register', component: RegisterView, meta: { title: 'Daftar - EDUCA' } },
   {
     path: '/',
     component: DashboardLayout,
@@ -20,26 +22,26 @@ const routes = [
         path: 'dashboard',
         name: 'Dashboard',
         component: DashboardPage,
-        meta: { title: 'Dashboard Siswa â€” EDUCA' }
+        meta: { title: 'Dashboard Siswa — EDUCA' }
       },
       {
         path: 'materi',
         name: 'Materials',
         component: MaterialsPage,
-        meta: { title: 'Pustaka Materi â€” EDUCA' }
+        meta: { title: 'Pustaka Materi — EDUCA' }
       },
       { path: 'materi/:id', name: 'MaterialReader', component: MaterialReaderPage, meta: { title: 'Baca Materi - EDUCA' } },
       {
         path: 'latihan',
         name: 'Practice',
         component: PracticePage,
-        meta: { title: 'Latihan Soal â€” EDUCA' }
+        meta: { title: 'Latihan Soal — EDUCA' }
       },
       {
         path: 'forum',
         name: 'Forum',
         component: ForumPage,
-        meta: { title: 'Forum Diskusi â€” EDUCA' }
+        meta: { title: 'Forum Diskusi — EDUCA' }
       },
       {
         path: 'profil',
