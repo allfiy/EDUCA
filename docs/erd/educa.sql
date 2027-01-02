@@ -2,10 +2,10 @@
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Dec 27, 2026 at 02:21 PM
--- Server version: 8.4.3
--- PHP Version: 8.3.36
+-- Host: databaseserver:3306
+-- Generation Time: Jan 02, 2027 at 10:17 AM
+-- Server version: 11.4.14-MariaDB-ubu2404
+-- PHP Version: 8.3.38
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,11 +28,11 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `bagian_materi` (
-  `id_bagian` int UNSIGNED NOT NULL,
-  `id_submateri` int UNSIGNED NOT NULL,
-  `judul` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `isi` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `urutan` smallint UNSIGNED NOT NULL DEFAULT '0'
+  `id_bagian` int(10) UNSIGNED NOT NULL,
+  `id_submateri` int(10) UNSIGNED NOT NULL,
+  `judul` varchar(200) NOT NULL,
+  `isi` longtext NOT NULL,
+  `urutan` smallint(5) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -228,14 +228,30 @@ INSERT INTO `bagian_materi` (`id_bagian`, `id_submateri`, `judul`, `isi`, `uruta
 --
 
 CREATE TABLE `diskusi` (
-  `id_diskusi` int UNSIGNED NOT NULL,
-  `id_pelajar` int UNSIGNED NOT NULL,
-  `id_topik` int UNSIGNED NOT NULL,
-  `judul` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `isi` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `waktu_dibuat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `waktu_diperbarui` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id_diskusi` int(10) UNSIGNED NOT NULL,
+  `id_pelajar` int(10) UNSIGNED NOT NULL,
+  `id_topik` int(10) UNSIGNED NOT NULL,
+  `judul` varchar(200) NOT NULL,
+  `isi` longtext NOT NULL,
+  `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp(),
+  `waktu_diperbarui` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `diskusi`
+--
+
+INSERT INTO `diskusi` (`id_diskusi`, `id_pelajar`, `id_topik`, `judul`, `isi`, `waktu_dibuat`, `waktu_diperbarui`) VALUES
+(1, 1, 6, 'Apa perbedaan migrasi, urbanisasi, dan transmigrasi?', 'Saya masih sulit membedakan ketiga istilah tersebut. Apakah urbanisasi selalu berarti perpindahan dari desa ke kota, sedangkan transmigrasi merupakan perpindahan penduduk antardaerah?', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(2, 1, 9, 'Mengapa organisasi pergerakan nasional mulai berkembang?', 'Apa faktor utama yang mendorong munculnya organisasi pergerakan nasional Indonesia? Apakah pendidikan menjadi faktor yang paling berpengaruh atau ada faktor lain yang sama pentingnya?', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(3, 1, 4, 'Perbedaan gen, DNA, dan kromosom', 'Apakah hubungan antara DNA, gen, dan kromosom dapat dijelaskan secara sederhana? Saya memahami bahwa ketiganya berhubungan dengan informasi genetik, tetapi masih bingung mengenai susunannya.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(4, 1, 8, 'Cara memahami komposisi dua fungsi', 'Saya ingin memastikan urutan pengerjaan komposisi fungsi. Jika diketahui (f o g)(x), apakah yang dikerjakan terlebih dahulu adalah g(x), kemudian hasilnya dimasukkan ke f(x)?', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(5, 1, 2, 'Bagaimana membedakan fakta dan opini dalam teks argumentasi?', 'Saya masih sering tertukar ketika menentukan kalimat fakta dan opini. Apakah kalimat yang memuat angka atau data selalu termasuk fakta? Bagaimana cara memeriksa apakah data tersebut benar-benar dapat dijadikan bukti?', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(6, 2, 10, 'Apa contoh perubahan sosial yang terjadi karena teknologi?', 'Menurut teman-teman, apakah kebiasaan belajar melalui platform digital termasuk perubahan sosial? Faktor apa yang membuat perubahan tersebut dapat memengaruhi pola interaksi masyarakat?', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(7, 2, 5, 'Mengapa harga naik ketika permintaan meningkat?', 'Jika jumlah barang yang ditawarkan tetap tetapi permintaan meningkat, harga cenderung naik. Apakah hal ini selalu terjadi? Bagaimana jika pemerintah menetapkan harga maksimum?', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(8, 2, 3, 'Contoh rantai makanan dan jaring-jaring makanan', 'Jika satu ekosistem memiliki beberapa rantai makanan yang saling berhubungan, apakah kumpulan rantai tersebut disebut jaring-jaring makanan? Mohon contoh sederhana agar lebih mudah dipahami.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(9, 2, 7, 'Kapan menggunakan peluang komplemen?', 'Dalam soal peluang, saya sering bingung kapan lebih mudah menggunakan peluang suatu kejadian secara langsung dan kapan menggunakan komplemennya. Adakah ciri soal yang bisa dijadikan petunjuk?', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(10, 2, 1, 'Tips menemukan gagasan utama dalam bacaan panjang', 'Saat mengerjakan soal literasi, saya membutuhkan waktu cukup lama untuk menemukan gagasan utama. Apakah lebih baik membaca seluruh teks terlebih dahulu atau melihat pertanyaan sebelum membaca teks?', '2027-01-02 09:56:40', '2027-01-02 09:56:40');
 
 -- --------------------------------------------------------
 
@@ -244,10 +260,10 @@ CREATE TABLE `diskusi` (
 --
 
 CREATE TABLE `jawaban_pelajar` (
-  `id_percobaan` int UNSIGNED NOT NULL,
-  `id_pertanyaan` int UNSIGNED NOT NULL,
-  `id_pilihan` int UNSIGNED NOT NULL,
-  `waktu_dijawab` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id_percobaan` int(10) UNSIGNED NOT NULL,
+  `id_pertanyaan` int(10) UNSIGNED NOT NULL,
+  `id_pilihan` int(10) UNSIGNED NOT NULL,
+  `waktu_dijawab` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -257,10 +273,10 @@ CREATE TABLE `jawaban_pelajar` (
 --
 
 CREATE TABLE `kategori` (
-  `id_kategori` int UNSIGNED NOT NULL,
-  `nama_kategori` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `urutan` smallint UNSIGNED NOT NULL DEFAULT '0'
+  `id_kategori` int(10) UNSIGNED NOT NULL,
+  `nama_kategori` varchar(50) NOT NULL,
+  `deskripsi` varchar(255) DEFAULT NULL,
+  `urutan` smallint(5) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -278,13 +294,13 @@ INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `deskripsi`, `urutan`) V
 --
 
 CREATE TABLE `latihan_soal` (
-  `id_latihan` int UNSIGNED NOT NULL,
-  `id_topik` int UNSIGNED NOT NULL,
-  `judul` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci,
-  `durasi_menit` smallint UNSIGNED DEFAULT NULL,
-  `status_publikasi` enum('draft','terbit','arsip') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',
-  `waktu_dibuat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `id_latihan` int(10) UNSIGNED NOT NULL,
+  `id_topik` int(10) UNSIGNED NOT NULL,
+  `judul` varchar(200) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `durasi_menit` smallint(5) UNSIGNED DEFAULT NULL,
+  `status_publikasi` enum('draft','terbit','arsip') NOT NULL DEFAULT 'draft',
+  `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -294,11 +310,11 @@ CREATE TABLE `latihan_soal` (
 --
 
 CREATE TABLE `mata_pelajaran` (
-  `id_mapel` int UNSIGNED NOT NULL,
-  `id_kategori` int UNSIGNED NOT NULL,
-  `nama_mapel` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci,
-  `urutan` smallint UNSIGNED NOT NULL DEFAULT '0'
+  `id_mapel` int(10) UNSIGNED NOT NULL,
+  `id_kategori` int(10) UNSIGNED NOT NULL,
+  `nama_mapel` varchar(100) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `urutan` smallint(5) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -308,7 +324,7 @@ CREATE TABLE `mata_pelajaran` (
 INSERT INTO `mata_pelajaran` (`id_mapel`, `id_kategori`, `nama_mapel`, `deskripsi`, `urutan`) VALUES
 (1, 1, 'Akuntansi', 'Mata pelajaran Akuntansi pada kategori Kelas 12 SMA', 1),
 (2, 1, 'Bahasa Inggris', 'Mata pelajaran Bahasa Inggris pada kategori Kelas 12 SMA', 2),
-(3, 1, 'Bahasa indonesia', 'Mata pelajaran Bahasa indonesia pada kategori Kelas 12 SMA', 3),
+(3, 1, 'Bahasa Indonesia', 'Mata pelajaran Bahasa Indonesia pada kategori Kelas 12 SMA', 3),
 (4, 1, 'Biologi', 'Mata pelajaran Biologi pada kategori Kelas 12 SMA', 4),
 (5, 1, 'Fisika', 'Mata pelajaran Fisika pada kategori Kelas 12 SMA', 5),
 (6, 1, 'Geografi', 'Mata pelajaran Geografi pada kategori Kelas 12 SMA', 6),
@@ -337,71 +353,72 @@ INSERT INTO `mata_pelajaran` (`id_mapel`, `id_kategori`, `nama_mapel`, `deskrips
 --
 
 CREATE TABLE `materi` (
-  `id_materi` int UNSIGNED NOT NULL,
-  `id_mapel` int UNSIGNED NOT NULL,
-  `judul` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci,
-  `urutan` smallint UNSIGNED NOT NULL DEFAULT '0',
-  `status_publikasi` enum('draft','terbit','arsip') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',
-  `waktu_dibuat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `waktu_diperbarui` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id_materi` int(10) UNSIGNED NOT NULL,
+  `id_mapel` int(10) UNSIGNED NOT NULL,
+  `judul` varchar(200) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `file_pdf` varchar(255) DEFAULT NULL,
+  `urutan` smallint(5) UNSIGNED NOT NULL DEFAULT 0,
+  `status_publikasi` enum('draft','terbit','arsip') NOT NULL DEFAULT 'draft',
+  `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp(),
+  `waktu_diperbarui` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `materi`
 --
 
-INSERT INTO `materi` (`id_materi`, `id_mapel`, `judul`, `deskripsi`, `urutan`, `status_publikasi`, `waktu_dibuat`, `waktu_diperbarui`) VALUES
-(1, 1, 'AKUNTANSI', 'Sumber: Akuntansi/Akuntansi_Materi_1_-_Siklus_Akuntansi_Perusahaan_Jasa.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 1, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(2, 1, 'AKUNTANSI', 'Sumber: Akuntansi/Akuntansi_Materi_2_-_Penyesuaian_dan_Laporan_Keuangan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 2, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(3, 2, 'Job Application Letter', 'Sumber: Bahasa Inggris/27_Bahasa_Inggris_Job_Application_Letter.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 3, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(4, 2, 'News Item and Passive Voice', 'Sumber: Bahasa Inggris/28_Bahasa_Inggris_News_Item_and_Passive_Voice.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 4, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(5, 3, 'Pelajaran 1: Paragraf', 'Sumber: Bahasa indonesia/Bahasa_Indonesia_Bagian_1.pdf (4 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 5, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(6, 3, 'Pelajaran 6: Tabel dan Grafik', 'Sumber: Bahasa indonesia/Bahasa_Indonesia_Bagian_2.pdf (3 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 6, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(7, 4, 'Reproduksi Sel', 'Sumber: Biologi/Reproduksi_Sel.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 7, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(8, 5, 'Induksi Elektromagnetik', 'Sumber: Fisika/Induksi_Elektromagnetik.pdf (3 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 8, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(9, 5, 'Induksi dan Gaya Magnet', 'Sumber: Fisika/Induksi_Magnet.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 9, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(10, 6, 'Interaksi Kota dan Pusat Pertumbuhan', 'Sumber: Geografi/Interaksi_Kota_dan_Pusat_Pertumbuhan.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 10, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(11, 6, 'Lokasi Industri dan Persebarannya', 'Sumber: Geografi/Lokasi_Industri.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 11, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(12, 7, 'Elektrolisis', 'Sumber: Kimia/Elektrolisis.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 12, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(13, 7, 'Kimia Inti', 'Sumber: Kimia/Kimia_Inti.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 13, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(14, 7, 'Kimia Unsur', 'Sumber: Kimia/Kimia_Unsur.pdf (3 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 14, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(15, 8, 'Fungsi, Komposisi, dan Invers', 'Sumber: Matematika Peminatan/Fungsi_Komposisi_dan_Invers.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 15, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(16, 8, 'Fungsi Kuadrat', 'Sumber: Matematika Peminatan/Fungsi_Kuadrat.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 16, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(17, 9, 'Dimensi Tiga', 'Sumber: Matematika Wajib/Dimensi_Tiga.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 17, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(18, 9, 'Peluang', 'Sumber: Matematika Wajib/Peluang.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 18, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(19, 10, 'PPKn KELAS XII — MATERI 1', 'Sumber: PPKn/PPKn_Materi_1_Hak_Kewajiban_dan_Penegakan_Hukum.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 19, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(20, 10, 'PPKn KELAS XII — MATERI 2', 'Sumber: PPKn/PPKn_Materi_2_Demokrasi_Pancasila_dan_Persatuan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 20, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(21, 11, 'SEJARAH', 'Sumber: Sejarah/Sejarah_Materi_1_-_Perjuangan_Mempertahankan_Kemerdekaan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 21, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(22, 11, 'SEJARAH', 'Sumber: Sejarah/Sejarah_Materi_2_-_Perkembangan_Demokrasi_di_Indonesia.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 22, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(23, 12, 'SOSIOLOGI', 'Sumber: Sosiologi/Sosiologi_Materi_1_-_Perubahan_Sosial.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 23, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(24, 12, 'SOSIOLOGI', 'Sumber: Sosiologi/Sosiologi_Materi_2_-_Globalisasi_dan_Ketimpangan_Sosial.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 24, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(25, 13, 'Bahasa Indonesia Tingkat Lanjut: Materi', 'Sumber: TKA/Bahasa Indonesia/TKA_Bahasa_Indonesia_Tingkat_Lanjut_Materi_Lengkap.pdf (7 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 25, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(26, 13, 'Bahasa Indonesia (Wajib): Materi Lengkap', 'Sumber: TKA/Bahasa Indonesia/TKA_Bahasa_Indonesia_Wajib_Materi_Lengkap.pdf (8 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 26, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(27, 14, 'Bahasa Inggris Tingkat Lanjut: Materi', 'Sumber: TKA/Bahasa Inggris/TKA_Bahasa_Inggris_Tingkat_Lanjut_Materi_Lengkap.pdf (7 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 27, 'draft', '2026-12-27 21:04:38', '2026-12-27 21:04:38'),
-(28, 14, 'Bahasa Inggris (Wajib): Materi Lengkap', 'Sumber: TKA/Bahasa Inggris/TKA_Bahasa_Inggris_Wajib_Materi_Lengkap.pdf (6 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 28, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(29, 15, 'Sel dan Metabolisme', 'Sumber: TKA/Biologi/TKA_Biologi_1_Sel_dan_Metabolisme.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 29, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(30, 15, 'Genetika dan Evolusi', 'Sumber: TKA/Biologi/TKA_Biologi_2_Genetika_dan_Evolusi.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 30, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(31, 15, 'Sistem Organ Manusia', 'Sumber: TKA/Biologi/TKA_Biologi_3_Sistem_Organ_Manusia.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 31, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(32, 15, 'Keanekaragaman Hayati dan Ekologi', 'Sumber: TKA/Biologi/TKA_Biologi_4_Keanekaragaman_dan_Ekologi.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 32, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(33, 16, 'Ekonomi: Materi Lengkap', 'Sumber: TKA/Ekonomi/TKA_Ekonomi_Materi_Lengkap.pdf (14 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 33, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(34, 17, 'Mekanika', 'Sumber: TKA/Fisika/TKA_Fisika_1_Mekanika.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 34, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(35, 17, 'Fluida dan Termodinamika', 'Sumber: TKA/Fisika/TKA_Fisika_2_Fluida_dan_Termodinamika.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 35, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(36, 17, 'Getaran, Gelombang, dan Optik', 'Sumber: TKA/Fisika/TKA_Fisika_3_Gelombang_dan_Optik.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 36, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(37, 17, 'Listrik dan Magnet', 'Sumber: TKA/Fisika/TKA_Fisika_4_Listrik_dan_Magnet.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 37, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(38, 17, 'Fisika Modern', 'Sumber: TKA/Fisika/TKA_Fisika_5_Fisika_Modern.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 38, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(39, 18, 'Geografi: Materi Lengkap', 'Sumber: TKA/Geografi/TKA_Geografi_Materi_Lengkap.pdf (14 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 39, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(40, 19, 'Struktur Atom, Periodik, dan Ikatan', 'Sumber: TKA/Kimia/TKA_Kimia_1_Atom_dan_Ikatan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 40, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(41, 19, 'Stoikiometri', 'Sumber: TKA/Kimia/TKA_Kimia_2_Stoikiometri.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 41, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(42, 19, 'Termokimia, Laju, dan Kesetimbangan', 'Sumber: TKA/Kimia/TKA_Kimia_3_Termokimia_Laju_Kesetimbangan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 42, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(43, 19, 'Asam Basa, Hidrolisis, Penyangga, Koligatif', 'Sumber: TKA/Kimia/TKA_Kimia_4_Larutan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 43, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(44, 19, 'Redoks, Elektrokimia, dan Kimia Organik', 'Sumber: TKA/Kimia/TKA_Kimia_5_Redoks_dan_Organik.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 44, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(45, 20, 'Aljabar: Polinomial dan Matriks', 'Sumber: TKA/Matematika Lanjut/TKA_MatLanjut_1_Aljabar.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 45, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(46, 20, 'Geometri: Vektor, Lingkaran, Transformasi', 'Sumber: TKA/Matematika Lanjut/TKA_MatLanjut_2_Geometri.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 46, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(47, 20, 'Kalkulus: Limit, Turunan, Integral', 'Sumber: TKA/Matematika Lanjut/TKA_MatLanjut_3_Kalkulus.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 47, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(48, 21, 'PPKn (Pendidikan Pancasila): Materi Lengkap', 'Sumber: TKA/PPKn/TKA_PPKn_Materi_Lengkap.pdf (10 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 48, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(49, 22, 'Sejarah: Materi Lengkap', 'Sumber: TKA/Sejarah/TKA_Sejarah_Materi_Lengkap.pdf (13 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 49, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39'),
-(50, 23, 'Sosiologi: Materi Lengkap', 'Sumber: TKA/Sosiologi/TKA_Sosiologi_Materi_Lengkap.pdf (12 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 50, 'draft', '2026-12-27 21:04:39', '2026-12-27 21:04:39');
+INSERT INTO `materi` (`id_materi`, `id_mapel`, `judul`, `deskripsi`, `file_pdf`, `urutan`, `status_publikasi`, `waktu_dibuat`, `waktu_diperbarui`) VALUES
+(1, 1, 'AKUNTANSI', 'Sumber: Akuntansi/Akuntansi_Materi_1_-_Siklus_Akuntansi_Perusahaan_Jasa.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Akuntansi/Akuntansi_Materi_1_-_Siklus_Akuntansi_Perusahaan_Jasa.pdf', 1, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(2, 1, 'AKUNTANSI', 'Sumber: Akuntansi/Akuntansi_Materi_2_-_Penyesuaian_dan_Laporan_Keuangan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Akuntansi/Akuntansi_Materi_2_-_Penyesuaian_dan_Laporan_Keuangan.pdf', 2, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(3, 2, 'Job Application Letter', 'Sumber: Bahasa Inggris/27_Bahasa_Inggris_Job_Application_Letter.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Bahasa Inggris/27_Bahasa_Inggris_Job_Application_Letter.pdf', 3, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(4, 2, 'News Item and Passive Voice', 'Sumber: Bahasa Inggris/28_Bahasa_Inggris_News_Item_and_Passive_Voice.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Bahasa Inggris/28_Bahasa_Inggris_News_Item_and_Passive_Voice.pdf', 4, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(5, 3, 'Pelajaran 1: Paragraf', 'Sumber: Bahasa indonesia/Bahasa_Indonesia_Bagian_1.pdf (4 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Bahasa indonesia/Bahasa_Indonesia_Bagian_1.pdf', 5, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(6, 3, 'Pelajaran 6: Tabel dan Grafik', 'Sumber: Bahasa indonesia/Bahasa_Indonesia_Bagian_2.pdf (3 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Bahasa indonesia/Bahasa_Indonesia_Bagian_2.pdf', 6, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(7, 4, 'Reproduksi Sel', 'Sumber: Biologi/Reproduksi_Sel.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Biologi/Reproduksi_Sel.pdf', 7, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(8, 5, 'Induksi Elektromagnetik', 'Sumber: Fisika/Induksi_Elektromagnetik.pdf (3 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Fisika/Induksi_Elektromagnetik.pdf', 8, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(9, 5, 'Induksi dan Gaya Magnet', 'Sumber: Fisika/Induksi_Magnet.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Fisika/Induksi_Magnet.pdf', 9, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(10, 6, 'Interaksi Kota dan Pusat Pertumbuhan', 'Sumber: Geografi/Interaksi_Kota_dan_Pusat_Pertumbuhan.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Geografi/Interaksi_Kota_dan_Pusat_Pertumbuhan.pdf', 10, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(11, 6, 'Lokasi Industri dan Persebarannya', 'Sumber: Geografi/Lokasi_Industri.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Geografi/Lokasi_Industri.pdf', 11, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(12, 7, 'Elektrolisis', 'Sumber: Kimia/Elektrolisis.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Kimia/Elektrolisis.pdf', 12, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(13, 7, 'Kimia Inti', 'Sumber: Kimia/Kimia_Inti.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Kimia/Kimia_Inti.pdf', 13, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(14, 7, 'Kimia Unsur', 'Sumber: Kimia/Kimia_Unsur.pdf (3 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Kimia/Kimia_Unsur.pdf', 14, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(15, 8, 'Fungsi, Komposisi, dan Invers', 'Sumber: Matematika Peminatan/Fungsi_Komposisi_dan_Invers.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Matematika Peminatan/Fungsi_Komposisi_dan_Invers.pdf', 15, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(16, 8, 'Fungsi Kuadrat', 'Sumber: Matematika Peminatan/Fungsi_Kuadrat.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Matematika Peminatan/Fungsi_Kuadrat.pdf', 16, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(17, 9, 'Dimensi Tiga', 'Sumber: Matematika Wajib/Dimensi_Tiga.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Matematika Wajib/Dimensi_Tiga.pdf', 17, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(18, 9, 'Peluang', 'Sumber: Matematika Wajib/Peluang.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Matematika Wajib/Peluang.pdf', 18, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(19, 10, 'PPKn KELAS XII — MATERI 1', 'Sumber: PPKn/PPKn_Materi_1_Hak_Kewajiban_dan_Penegakan_Hukum.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'PPKn/PPKn_Materi_1_Hak_Kewajiban_dan_Penegakan_Hukum.pdf', 19, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(20, 10, 'PPKn KELAS XII — MATERI 2', 'Sumber: PPKn/PPKn_Materi_2_Demokrasi_Pancasila_dan_Persatuan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'PPKn/PPKn_Materi_2_Demokrasi_Pancasila_dan_Persatuan.pdf', 20, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(21, 11, 'SEJARAH', 'Sumber: Sejarah/Sejarah_Materi_1_-_Perjuangan_Mempertahankan_Kemerdekaan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Sejarah/Sejarah_Materi_1_-_Perjuangan_Mempertahankan_Kemerdekaan.pdf', 21, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(22, 11, 'SEJARAH', 'Sumber: Sejarah/Sejarah_Materi_2_-_Perkembangan_Demokrasi_di_Indonesia.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Sejarah/Sejarah_Materi_2_-_Perkembangan_Demokrasi_di_Indonesia.pdf', 22, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(23, 12, 'SOSIOLOGI', 'Sumber: Sosiologi/Sosiologi_Materi_1_-_Perubahan_Sosial.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Sosiologi/Sosiologi_Materi_1_-_Perubahan_Sosial.pdf', 23, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(24, 12, 'SOSIOLOGI', 'Sumber: Sosiologi/Sosiologi_Materi_2_-_Globalisasi_dan_Ketimpangan_Sosial.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'Sosiologi/Sosiologi_Materi_2_-_Globalisasi_dan_Ketimpangan_Sosial.pdf', 24, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(25, 13, 'Bahasa Indonesia Tingkat Lanjut: Materi', 'Sumber: TKA/Bahasa Indonesia/TKA_Bahasa_Indonesia_Tingkat_Lanjut_Materi_Lengkap.pdf (7 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Bahasa Indonesia/TKA_Bahasa_Indonesia_Tingkat_Lanjut_Materi_Lengkap.pdf', 25, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(26, 13, 'Bahasa Indonesia (Wajib): Materi Lengkap', 'Sumber: TKA/Bahasa Indonesia/TKA_Bahasa_Indonesia_Wajib_Materi_Lengkap.pdf (8 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Bahasa Indonesia/TKA_Bahasa_Indonesia_Wajib_Materi_Lengkap.pdf', 26, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(27, 14, 'Bahasa Inggris Tingkat Lanjut: Materi', 'Sumber: TKA/Bahasa Inggris/TKA_Bahasa_Inggris_Tingkat_Lanjut_Materi_Lengkap.pdf (7 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Bahasa Inggris/TKA_Bahasa_Inggris_Tingkat_Lanjut_Materi_Lengkap.pdf', 27, 'terbit', '2026-12-27 21:04:38', '2026-12-27 16:27:59'),
+(28, 14, 'Bahasa Inggris (Wajib): Materi Lengkap', 'Sumber: TKA/Bahasa Inggris/TKA_Bahasa_Inggris_Wajib_Materi_Lengkap.pdf (6 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Bahasa Inggris/TKA_Bahasa_Inggris_Wajib_Materi_Lengkap.pdf', 28, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(29, 15, 'Sel dan Metabolisme', 'Sumber: TKA/Biologi/TKA_Biologi_1_Sel_dan_Metabolisme.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Biologi/TKA_Biologi_1_Sel_dan_Metabolisme.pdf', 29, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(30, 15, 'Genetika dan Evolusi', 'Sumber: TKA/Biologi/TKA_Biologi_2_Genetika_dan_Evolusi.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Biologi/TKA_Biologi_2_Genetika_dan_Evolusi.pdf', 30, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(31, 15, 'Sistem Organ Manusia', 'Sumber: TKA/Biologi/TKA_Biologi_3_Sistem_Organ_Manusia.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Biologi/TKA_Biologi_3_Sistem_Organ_Manusia.pdf', 31, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(32, 15, 'Keanekaragaman Hayati dan Ekologi', 'Sumber: TKA/Biologi/TKA_Biologi_4_Keanekaragaman_dan_Ekologi.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Biologi/TKA_Biologi_4_Keanekaragaman_dan_Ekologi.pdf', 32, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(33, 16, 'Ekonomi: Materi Lengkap', 'Sumber: TKA/Ekonomi/TKA_Ekonomi_Materi_Lengkap.pdf (14 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Ekonomi/TKA_Ekonomi_Materi_Lengkap.pdf', 33, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(34, 17, 'Mekanika', 'Sumber: TKA/Fisika/TKA_Fisika_1_Mekanika.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Fisika/TKA_Fisika_1_Mekanika.pdf', 34, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(35, 17, 'Fluida dan Termodinamika', 'Sumber: TKA/Fisika/TKA_Fisika_2_Fluida_dan_Termodinamika.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Fisika/TKA_Fisika_2_Fluida_dan_Termodinamika.pdf', 35, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(36, 17, 'Getaran, Gelombang, dan Optik', 'Sumber: TKA/Fisika/TKA_Fisika_3_Gelombang_dan_Optik.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Fisika/TKA_Fisika_3_Gelombang_dan_Optik.pdf', 36, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(37, 17, 'Listrik dan Magnet', 'Sumber: TKA/Fisika/TKA_Fisika_4_Listrik_dan_Magnet.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Fisika/TKA_Fisika_4_Listrik_dan_Magnet.pdf', 37, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(38, 17, 'Fisika Modern', 'Sumber: TKA/Fisika/TKA_Fisika_5_Fisika_Modern.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Fisika/TKA_Fisika_5_Fisika_Modern.pdf', 38, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(39, 18, 'Geografi: Materi Lengkap', 'Sumber: TKA/Geografi/TKA_Geografi_Materi_Lengkap.pdf (14 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Geografi/TKA_Geografi_Materi_Lengkap.pdf', 39, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(40, 19, 'Struktur Atom, Periodik, dan Ikatan', 'Sumber: TKA/Kimia/TKA_Kimia_1_Atom_dan_Ikatan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Kimia/TKA_Kimia_1_Atom_dan_Ikatan.pdf', 40, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(41, 19, 'Stoikiometri', 'Sumber: TKA/Kimia/TKA_Kimia_2_Stoikiometri.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Kimia/TKA_Kimia_2_Stoikiometri.pdf', 41, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(42, 19, 'Termokimia, Laju, dan Kesetimbangan', 'Sumber: TKA/Kimia/TKA_Kimia_3_Termokimia_Laju_Kesetimbangan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Kimia/TKA_Kimia_3_Termokimia_Laju_Kesetimbangan.pdf', 42, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(43, 19, 'Asam Basa, Hidrolisis, Penyangga, Koligatif', 'Sumber: TKA/Kimia/TKA_Kimia_4_Larutan.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Kimia/TKA_Kimia_4_Larutan.pdf', 43, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(44, 19, 'Redoks, Elektrokimia, dan Kimia Organik', 'Sumber: TKA/Kimia/TKA_Kimia_5_Redoks_dan_Organik.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Kimia/TKA_Kimia_5_Redoks_dan_Organik.pdf', 44, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(45, 20, 'Aljabar: Polinomial dan Matriks', 'Sumber: TKA/Matematika Lanjut/TKA_MatLanjut_1_Aljabar.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Matematika Lanjut/TKA_MatLanjut_1_Aljabar.pdf', 45, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(46, 20, 'Geometri: Vektor, Lingkaran, Transformasi', 'Sumber: TKA/Matematika Lanjut/TKA_MatLanjut_2_Geometri.pdf (2 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Matematika Lanjut/TKA_MatLanjut_2_Geometri.pdf', 46, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(47, 20, 'Kalkulus: Limit, Turunan, Integral', 'Sumber: TKA/Matematika Lanjut/TKA_MatLanjut_3_Kalkulus.pdf (1 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Matematika Lanjut/TKA_MatLanjut_3_Kalkulus.pdf', 47, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(48, 21, 'PPKn (Pendidikan Pancasila): Materi Lengkap', 'Sumber: TKA/PPKn/TKA_PPKn_Materi_Lengkap.pdf (10 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/PPKn/TKA_PPKn_Materi_Lengkap.pdf', 48, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(49, 22, 'Sejarah: Materi Lengkap', 'Sumber: TKA/Sejarah/TKA_Sejarah_Materi_Lengkap.pdf (13 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Sejarah/TKA_Sejarah_Materi_Lengkap.pdf', 49, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59'),
+(50, 23, 'Sosiologi: Materi Lengkap', 'Sumber: TKA/Sosiologi/TKA_Sosiologi_Materi_Lengkap.pdf (12 halaman). Teks diekstrak dari PDF; perlu pemeriksaan tata letak/diagram.', 'TKA/Sosiologi/TKA_Sosiologi_Materi_Lengkap.pdf', 50, 'terbit', '2026-12-27 21:04:39', '2026-12-27 16:27:59');
 
 -- --------------------------------------------------------
 
@@ -410,9 +427,9 @@ INSERT INTO `materi` (`id_materi`, `id_mapel`, `judul`, `deskripsi`, `urutan`, `
 --
 
 CREATE TABLE `materi_bookmark` (
-  `id_pelajar` int UNSIGNED NOT NULL,
-  `id_materi` int UNSIGNED NOT NULL,
-  `waktu_dibuat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `id_pelajar` int(10) UNSIGNED NOT NULL,
+  `id_materi` int(10) UNSIGNED NOT NULL,
+  `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -422,13 +439,21 @@ CREATE TABLE `materi_bookmark` (
 --
 
 CREATE TABLE `pelajar` (
-  `id_pelajar` int UNSIGNED NOT NULL,
-  `nama` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `kata_sandi` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `waktu_dibuat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `waktu_diperbarui` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id_pelajar` int(10) UNSIGNED NOT NULL,
+  `nama` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `kata_sandi` varchar(255) NOT NULL,
+  `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp(),
+  `waktu_diperbarui` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `pelajar`
+--
+
+INSERT INTO `pelajar` (`id_pelajar`, `nama`, `email`, `kata_sandi`, `waktu_dibuat`, `waktu_diperbarui`) VALUES
+(1, 'M.Hafizh Dermawan', 'hafizh@gmail.com', '$2y$12$mUmV0kEyR3MMSXnlm/MqFOIHJgoJkb/QX538DgSoHUeN0IPcRABxu', '2026-12-30 02:56:15', '2026-12-30 02:56:15'),
+(2, 'Joseph', 'josephjunior@gmail.com', '$2y$12$hlXYhGhoqIJz3Mjuz78h5OKTdiLEgp/PYLm46wejaLKtB220T02iy', '2026-12-30 16:42:13', '2026-12-30 16:42:13');
 
 -- --------------------------------------------------------
 
@@ -437,10 +462,10 @@ CREATE TABLE `pelajar` (
 --
 
 CREATE TABLE `percobaan_latihan` (
-  `id_percobaan` int UNSIGNED NOT NULL,
-  `id_pelajar` int UNSIGNED NOT NULL,
-  `id_latihan` int UNSIGNED NOT NULL,
-  `waktu_mulai` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `id_percobaan` int(10) UNSIGNED NOT NULL,
+  `id_pelajar` int(10) UNSIGNED NOT NULL,
+  `id_latihan` int(10) UNSIGNED NOT NULL,
+  `waktu_mulai` datetime NOT NULL DEFAULT current_timestamp(),
   `waktu_kirim` datetime DEFAULT NULL,
   `nilai` decimal(5,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -452,11 +477,11 @@ CREATE TABLE `percobaan_latihan` (
 --
 
 CREATE TABLE `pertanyaan` (
-  `id_pertanyaan` int UNSIGNED NOT NULL,
-  `id_latihan` int UNSIGNED NOT NULL,
-  `teks_pertanyaan` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `pembahasan` longtext COLLATE utf8mb4_unicode_ci,
-  `urutan` smallint UNSIGNED NOT NULL DEFAULT '0'
+  `id_pertanyaan` int(10) UNSIGNED NOT NULL,
+  `id_latihan` int(10) UNSIGNED NOT NULL,
+  `teks_pertanyaan` longtext NOT NULL,
+  `pembahasan` longtext DEFAULT NULL,
+  `urutan` smallint(5) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -466,11 +491,11 @@ CREATE TABLE `pertanyaan` (
 --
 
 CREATE TABLE `pilihan_jawaban` (
-  `id_pilihan` int UNSIGNED NOT NULL,
-  `id_pertanyaan` int UNSIGNED NOT NULL,
-  `teks_pilihan` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_benar` tinyint(1) NOT NULL DEFAULT '0',
-  `urutan` tinyint UNSIGNED NOT NULL DEFAULT '0'
+  `id_pilihan` int(10) UNSIGNED NOT NULL,
+  `id_pertanyaan` int(10) UNSIGNED NOT NULL,
+  `teks_pilihan` text NOT NULL,
+  `is_benar` tinyint(1) NOT NULL DEFAULT 0,
+  `urutan` tinyint(3) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -480,10 +505,10 @@ CREATE TABLE `pilihan_jawaban` (
 --
 
 CREATE TABLE `riwayat_materi` (
-  `id_riwayat` bigint UNSIGNED NOT NULL,
-  `id_pelajar` int UNSIGNED NOT NULL,
-  `id_materi` int UNSIGNED NOT NULL,
-  `waktu_dibuka` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `id_riwayat` bigint(20) UNSIGNED NOT NULL,
+  `id_pelajar` int(10) UNSIGNED NOT NULL,
+  `id_materi` int(10) UNSIGNED NOT NULL,
+  `waktu_dibuka` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -493,11 +518,11 @@ CREATE TABLE `riwayat_materi` (
 --
 
 CREATE TABLE `submateri` (
-  `id_submateri` int UNSIGNED NOT NULL,
-  `id_materi` int UNSIGNED NOT NULL,
-  `judul` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci,
-  `urutan` smallint UNSIGNED NOT NULL DEFAULT '0'
+  `id_submateri` int(10) UNSIGNED NOT NULL,
+  `id_materi` int(10) UNSIGNED NOT NULL,
+  `judul` varchar(200) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `urutan` smallint(5) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -689,13 +714,30 @@ INSERT INTO `submateri` (`id_submateri`, `id_materi`, `judul`, `deskripsi`, `uru
 --
 
 CREATE TABLE `tanggapan_diskusi` (
-  `id_tanggapan` int UNSIGNED NOT NULL,
-  `id_diskusi` int UNSIGNED NOT NULL,
-  `id_pelajar` int UNSIGNED NOT NULL,
-  `isi` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `waktu_dibuat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `waktu_diperbarui` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id_tanggapan` int(10) UNSIGNED NOT NULL,
+  `id_diskusi` int(10) UNSIGNED NOT NULL,
+  `id_pelajar` int(10) UNSIGNED NOT NULL,
+  `isi` longtext NOT NULL,
+  `waktu_dibuat` datetime NOT NULL DEFAULT current_timestamp(),
+  `waktu_diperbarui` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `tanggapan_diskusi`
+--
+
+INSERT INTO `tanggapan_diskusi` (`id_tanggapan`, `id_diskusi`, `id_pelajar`, `isi`, `waktu_dibuat`, `waktu_diperbarui`) VALUES
+(1, 1, 2, 'Migrasi adalah perpindahan penduduk secara umum. Urbanisasi merupakan perpindahan penduduk menuju wilayah perkotaan, sedangkan transmigrasi adalah perpindahan penduduk dari wilayah padat ke wilayah lain yang lebih jarang penduduknya melalui program tertentu.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(2, 2, 2, 'Pendidikan melahirkan kelompok terpelajar yang berperan penting. Selain itu, ada pengaruh politik kolonial, perkembangan komunikasi, dan tumbuhnya kesadaran untuk memperjuangkan kemerdekaan.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(3, 3, 2, 'DNA adalah molekul pembawa informasi genetik. Gen merupakan bagian atau segmen DNA yang memiliki fungsi tertentu, sedangkan kromosom adalah struktur yang tersusun dari DNA dan protein.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(4, 4, 2, 'Benar. Pada (f o g)(x), kerjakan g(x) terlebih dahulu, lalu substitusikan hasilnya ke fungsi f. Ingat bahwa urutan komposisi fungsi umumnya tidak dapat ditukar.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(5, 5, 1, 'Saya biasanya memeriksa apakah pernyataan tersebut bisa diverifikasi. Kata seperti “menurut saya”, “sebaiknya”, atau “paling bagus” sering menjadi petunjuk opini, meskipun tetap harus melihat konteks kalimat.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(6, 5, 2, 'Kalimat fakta dapat dibuktikan kebenarannya melalui data atau sumber yang dapat diperiksa. Kalimat opini berisi pendapat atau penilaian. Angka tidak otomatis menjadikan kalimat fakta; sumber dan konteks datanya tetap perlu diperiksa.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(7, 6, 1, 'Ya, pembelajaran digital dapat menjadi contoh perubahan sosial karena mengubah cara orang memperoleh pengetahuan dan berinteraksi. Dampaknya dapat terlihat pada kebiasaan belajar, komunikasi, dan akses pendidikan.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(8, 7, 1, 'Dalam kondisi faktor lain tetap, kenaikan permintaan dapat mendorong harga naik. Namun, hasil akhirnya juga dipengaruhi perubahan penawaran dan kebijakan pemerintah.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(9, 8, 1, 'Contoh rantai makanan: rumput → belalang → katak → ular. Jika beberapa rantai makanan saling terhubung dalam satu ekosistem, hubungan tersebut membentuk jaring-jaring makanan.', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(10, 9, 1, 'Peluang komplemen berguna ketika kejadian yang ditanyakan lebih mudah dihitung melalui kebalikannya. Rumusnya P(A) = 1 - P(A komplemen).', '2027-01-02 09:56:40', '2027-01-02 09:56:40'),
+(11, 10, 1, 'Coba perhatikan kalimat awal dan akhir paragraf, lalu cari ide yang dijelaskan oleh kalimat-kalimat lainnya. Namun, gagasan utama tidak selalu berada di awal paragraf.', '2027-01-02 09:56:40', '2027-01-02 09:56:40');
 
 -- --------------------------------------------------------
 
@@ -704,11 +746,27 @@ CREATE TABLE `tanggapan_diskusi` (
 --
 
 CREATE TABLE `topik` (
-  `id_topik` int UNSIGNED NOT NULL,
-  `id_mapel` int UNSIGNED NOT NULL,
-  `nama_topik` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci
+  `id_topik` int(10) UNSIGNED NOT NULL,
+  `id_mapel` int(10) UNSIGNED NOT NULL,
+  `nama_topik` varchar(150) NOT NULL,
+  `deskripsi` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `topik`
+--
+
+INSERT INTO `topik` (`id_topik`, `id_mapel`, `nama_topik`, `deskripsi`) VALUES
+(1, 13, 'Literasi dan Pemahaman Bacaan', 'Diskusi strategi memahami informasi tersurat, tersirat, dan simpulan bacaan.'),
+(2, 13, 'Memahami Teks Argumentasi', 'Diskusi tentang struktur, gagasan, fakta, opini, dan penalaran dalam teks argumentasi.'),
+(3, 15, 'Ekologi dan Lingkungan', 'Diskusi ekosistem, rantai makanan, interaksi makhluk hidup, dan perubahan lingkungan.'),
+(4, 15, 'Genetika dan Pewarisan Sifat', 'Diskusi DNA, gen, kromosom, persilangan, dan pola pewarisan sifat.'),
+(5, 16, 'Permintaan, Penawaran, dan Harga Pasar', 'Diskusi faktor yang memengaruhi permintaan, penawaran, serta keseimbangan pasar.'),
+(6, 18, 'Dinamika Kependudukan', 'Diskusi pertumbuhan penduduk, migrasi, komposisi, dan dampaknya.'),
+(7, 20, 'Peluang dan Statistika', 'Diskusi tentang peluang kejadian, ukuran pemusatan, dan interpretasi data.'),
+(8, 20, 'Fungsi dan Komposisi Fungsi', 'Diskusi konsep fungsi, domain, range, invers, dan komposisi fungsi.'),
+(9, 22, 'Pergerakan Nasional Indonesia', 'Diskusi latar belakang, organisasi, tokoh, dan dampak pergerakan nasional.'),
+(10, 23, 'Kelompok Sosial dan Perubahan Sosial', 'Diskusi pembentukan kelompok sosial, interaksi, konflik, dan perubahan sosial.');
 
 --
 -- Indexes for dumped tables
@@ -848,85 +906,85 @@ ALTER TABLE `topik`
 -- AUTO_INCREMENT for table `bagian_materi`
 --
 ALTER TABLE `bagian_materi`
-  MODIFY `id_bagian` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
+  MODIFY `id_bagian` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
 
 --
 -- AUTO_INCREMENT for table `diskusi`
 --
 ALTER TABLE `diskusi`
-  MODIFY `id_diskusi` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_diskusi` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `kategori`
 --
 ALTER TABLE `kategori`
-  MODIFY `id_kategori` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_kategori` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `latihan_soal`
 --
 ALTER TABLE `latihan_soal`
-  MODIFY `id_latihan` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_latihan` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `mata_pelajaran`
 --
 ALTER TABLE `mata_pelajaran`
-  MODIFY `id_mapel` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id_mapel` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `materi`
 --
 ALTER TABLE `materi`
-  MODIFY `id_materi` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id_materi` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT for table `pelajar`
 --
 ALTER TABLE `pelajar`
-  MODIFY `id_pelajar` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pelajar` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `percobaan_latihan`
 --
 ALTER TABLE `percobaan_latihan`
-  MODIFY `id_percobaan` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_percobaan` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `pertanyaan`
 --
 ALTER TABLE `pertanyaan`
-  MODIFY `id_pertanyaan` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pertanyaan` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `pilihan_jawaban`
 --
 ALTER TABLE `pilihan_jawaban`
-  MODIFY `id_pilihan` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pilihan` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `riwayat_materi`
 --
 ALTER TABLE `riwayat_materi`
-  MODIFY `id_riwayat` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_riwayat` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `submateri`
 --
 ALTER TABLE `submateri`
-  MODIFY `id_submateri` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
+  MODIFY `id_submateri` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
 
 --
 -- AUTO_INCREMENT for table `tanggapan_diskusi`
 --
 ALTER TABLE `tanggapan_diskusi`
-  MODIFY `id_tanggapan` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_tanggapan` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `topik`
 --
 ALTER TABLE `topik`
-  MODIFY `id_topik` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_topik` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- Constraints for dumped tables
@@ -936,92 +994,92 @@ ALTER TABLE `topik`
 -- Constraints for table `bagian_materi`
 --
 ALTER TABLE `bagian_materi`
-  ADD CONSTRAINT `fk_bagian_submateri` FOREIGN KEY (`id_submateri`) REFERENCES `submateri` (`id_submateri`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `bagian_materi?fk_bagian_submateri` FOREIGN KEY (`id_submateri`) REFERENCES `submateri` (`id_submateri`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `diskusi`
 --
 ALTER TABLE `diskusi`
-  ADD CONSTRAINT `fk_diskusi_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_diskusi_topik` FOREIGN KEY (`id_topik`) REFERENCES `topik` (`id_topik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `diskusi?fk_diskusi_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `diskusi?fk_diskusi_topik` FOREIGN KEY (`id_topik`) REFERENCES `topik` (`id_topik`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `jawaban_pelajar`
 --
 ALTER TABLE `jawaban_pelajar`
-  ADD CONSTRAINT `fk_jawaban_percobaan` FOREIGN KEY (`id_percobaan`) REFERENCES `percobaan_latihan` (`id_percobaan`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_jawaban_pertanyaan` FOREIGN KEY (`id_pertanyaan`) REFERENCES `pertanyaan` (`id_pertanyaan`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_jawaban_pilihan_pertanyaan` FOREIGN KEY (`id_pilihan`,`id_pertanyaan`) REFERENCES `pilihan_jawaban` (`id_pilihan`, `id_pertanyaan`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `jawaban_pelajar?fk_jawaban_percobaan` FOREIGN KEY (`id_percobaan`) REFERENCES `percobaan_latihan` (`id_percobaan`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `jawaban_pelajar?fk_jawaban_pertanyaan` FOREIGN KEY (`id_pertanyaan`) REFERENCES `pertanyaan` (`id_pertanyaan`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `jawaban_pelajar?fk_jawaban_pilihan_pertanyaan` FOREIGN KEY (`id_pilihan`,`id_pertanyaan`) REFERENCES `pilihan_jawaban` (`id_pilihan`, `id_pertanyaan`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `latihan_soal`
 --
 ALTER TABLE `latihan_soal`
-  ADD CONSTRAINT `fk_latihan_topik` FOREIGN KEY (`id_topik`) REFERENCES `topik` (`id_topik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `latihan_soal?fk_latihan_topik` FOREIGN KEY (`id_topik`) REFERENCES `topik` (`id_topik`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `mata_pelajaran`
 --
 ALTER TABLE `mata_pelajaran`
-  ADD CONSTRAINT `fk_mapel_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id_kategori`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `mata_pelajaran?fk_mapel_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id_kategori`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `materi`
 --
 ALTER TABLE `materi`
-  ADD CONSTRAINT `fk_materi_mapel` FOREIGN KEY (`id_mapel`) REFERENCES `mata_pelajaran` (`id_mapel`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `materi?fk_materi_mapel` FOREIGN KEY (`id_mapel`) REFERENCES `mata_pelajaran` (`id_mapel`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `materi_bookmark`
 --
 ALTER TABLE `materi_bookmark`
-  ADD CONSTRAINT `fk_bookmark_materi` FOREIGN KEY (`id_materi`) REFERENCES `materi` (`id_materi`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_bookmark_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `materi_bookmark?fk_bookmark_materi` FOREIGN KEY (`id_materi`) REFERENCES `materi` (`id_materi`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `materi_bookmark?fk_bookmark_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `percobaan_latihan`
 --
 ALTER TABLE `percobaan_latihan`
-  ADD CONSTRAINT `fk_percobaan_latihan` FOREIGN KEY (`id_latihan`) REFERENCES `latihan_soal` (`id_latihan`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_percobaan_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `percobaan_latihan?fk_percobaan_latihan` FOREIGN KEY (`id_latihan`) REFERENCES `latihan_soal` (`id_latihan`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `percobaan_latihan?fk_percobaan_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `pertanyaan`
 --
 ALTER TABLE `pertanyaan`
-  ADD CONSTRAINT `fk_pertanyaan_latihan` FOREIGN KEY (`id_latihan`) REFERENCES `latihan_soal` (`id_latihan`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `pertanyaan?fk_pertanyaan_latihan` FOREIGN KEY (`id_latihan`) REFERENCES `latihan_soal` (`id_latihan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `pilihan_jawaban`
 --
 ALTER TABLE `pilihan_jawaban`
-  ADD CONSTRAINT `fk_pilihan_pertanyaan` FOREIGN KEY (`id_pertanyaan`) REFERENCES `pertanyaan` (`id_pertanyaan`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `pilihan_jawaban?fk_pilihan_pertanyaan` FOREIGN KEY (`id_pertanyaan`) REFERENCES `pertanyaan` (`id_pertanyaan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `riwayat_materi`
 --
 ALTER TABLE `riwayat_materi`
-  ADD CONSTRAINT `fk_riwayat_materi` FOREIGN KEY (`id_materi`) REFERENCES `materi` (`id_materi`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_riwayat_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `riwayat_materi?fk_riwayat_materi` FOREIGN KEY (`id_materi`) REFERENCES `materi` (`id_materi`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `riwayat_materi?fk_riwayat_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `submateri`
 --
 ALTER TABLE `submateri`
-  ADD CONSTRAINT `fk_submateri_materi` FOREIGN KEY (`id_materi`) REFERENCES `materi` (`id_materi`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `submateri?fk_submateri_materi` FOREIGN KEY (`id_materi`) REFERENCES `materi` (`id_materi`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `tanggapan_diskusi`
 --
 ALTER TABLE `tanggapan_diskusi`
-  ADD CONSTRAINT `fk_tanggapan_diskusi` FOREIGN KEY (`id_diskusi`) REFERENCES `diskusi` (`id_diskusi`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_tanggapan_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `tanggapan_diskusi?fk_tanggapan_diskusi` FOREIGN KEY (`id_diskusi`) REFERENCES `diskusi` (`id_diskusi`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `tanggapan_diskusi?fk_tanggapan_pelajar` FOREIGN KEY (`id_pelajar`) REFERENCES `pelajar` (`id_pelajar`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `topik`
 --
 ALTER TABLE `topik`
-  ADD CONSTRAINT `fk_topik_mapel` FOREIGN KEY (`id_mapel`) REFERENCES `mata_pelajaran` (`id_mapel`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `topik?fk_topik_mapel` FOREIGN KEY (`id_mapel`) REFERENCES `mata_pelajaran` (`id_mapel`) ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -5,24 +5,25 @@ if (php_sapi_name() !== 'cli') {
     exit("Jalankan skrip ini dari terminal.\n");
 }
 
-require __DIR__ . '/../../src/db.php';
+$container = require dirname(__DIR__, 2) . '/bootstrap.php';
+$database = $container['pdo'];
 
 $folderMateri = getenv('MATERI_DIR') ?: __DIR__ . '/../../../Materi-12';
 
-$adaKolom = db()->query("SHOW COLUMNS FROM materi LIKE 'file_pdf'")->fetch();
+$adaKolom = $database->query("SHOW COLUMNS FROM materi LIKE 'file_pdf'")->fetch();
 
 if (!$adaKolom) {
     exit("Kolom file_pdf belum tersedia. Jalankan migration terlebih dahulu.\n");
 }
 
-$pilih = db()->query("
+$pilih = $database->query(" 
     SELECT id_materi, deskripsi
     FROM materi
     WHERE file_pdf IS NULL
       AND deskripsi IS NOT NULL
 ");
 
-$simpan = db()->prepare("
+$simpan = $database->prepare(" 
     UPDATE materi
     SET file_pdf = ?
     WHERE id_materi = ?

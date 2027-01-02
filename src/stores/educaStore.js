@@ -44,8 +44,15 @@ export function useEducaStore() {
   async function initBackendCheck() {
     state.backendConnected = await educaApi.checkBackendHealth();
     if (!state.backendConnected) return;
-    const [user] = await Promise.all([educaApi.getMe(), loadMaterials()]);
+    const [user] = await Promise.all([educaApi.getMe(), loadMaterials(), loadDiscussions()]);
     if (user) setLoggedInUser(user);
+  }
+
+  async function loadDiscussions() {
+    const discussions = await educaApi.getDiscussions();
+    if (!discussions) return;
+    state.discussions = discussions;
+    persist();
   }
 
   function setLoggedInUser({ id, name, email }) {
@@ -239,7 +246,8 @@ export function useEducaStore() {
     };
     state.discussions.unshift(newDisc);
     persist();
-    await educaApi.createDiscussion({ title, body, subject, level, tags });
+    const result = await educaApi.createDiscussion({ title, body, subject, level, tags });
+    if (result?.fromBackend && result.data?.id) newDisc.id = result.data.id;
     showToast('Pertanyaan berhasil dipublikasikan!');
     return newDisc;
   }
@@ -262,7 +270,8 @@ export function useEducaStore() {
     disc.replies.push(reply);
     disc.is_solved = true;
     persist();
-    await educaApi.replyDiscussion(discussionId, { body });
+    const result = await educaApi.replyDiscussion(discussionId, { body });
+    if (result?.fromBackend && result.data?.id) reply.id = result.data.id;
     showToast('Jawaban terkirim!');
   }
 

@@ -1,6 +1,4 @@
-
 <?php
-
 return [
     'host' => getenv('DB_HOST') ?: 'databaseserver',
     'port' => getenv('DB_PORT') ?: '3306',

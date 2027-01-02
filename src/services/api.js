@@ -105,6 +105,14 @@ export const educaApi = {
     }
   },
 
+  async getDiscussions() {
+    try {
+      return (await requestPhpApi('/forum/discussions')).data;
+    } catch {
+      return null;
+    }
+  },
+
   async updateUser(payload) {
     try {
       const res = await requestPhpApi('/user', {

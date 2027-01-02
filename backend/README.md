@@ -1,152 +1,55 @@
 # Backend EDUCA
 
-Backend EDUCA menggunakan PHP Native dan MariaDB. Infrastruktur aplikasi dijalankan menggunakan Docker Compose.
+Backend EDUCA memakai PHP Native, PDO, dan MariaDB. Class dimuat melalui `backend/autoload.php`; Composer, ORM, dan framework backend tidak digunakan.
 
-Semua perintah dijalankan dari folder utama proyek EDUCA.
+## Struktur
 
-## 1. Persyaratan
+```text
+backend/
+├── config/                  # Konfigurasi aplikasi dan koneksi database
+├── database/                # Dump SQL, migration, maintenance, dan seed
+├── public/index.php         # Entry point HTTP
+├── routes/api.php           # Penggabung route modul
+├── routes/modules/          # Route API per modul
+└── src/
+    ├── Controllers/         # Penangan request dan response HTTP
+    ├── Core/                # Request, Response, Router, Database, Validator
+    ├── Helpers/             # Utilitas sesi
+    ├── Middleware/          # Pemeriksaan akses endpoint
+    ├── Repositories/        # Query database melalui PDO
+    └── Services/            # Validasi dan aturan bisnis
+```
 
-- Docker Desktop
-- Docker Compose
-- Node.js dan npm (untuk pengembangan frontend)
-- Git
+Alur endpoint: Routes → Controllers → Services → Repositories → PDO. Satu koneksi PDO dibuat saat bootstrap lalu diberikan ke repository melalui constructor. Query dengan masukan pengguna memakai prepared statements.
 
-## 2. Menjalankan Aplikasi
+## Database
 
-Jalankan container Docker:
+Aplikasi menggunakan satu database, `educa`. Konfigurasi koneksi berasal dari environment: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD`. Backend membaca `.env` di root proyek sebagai fallback lokal.
 
-```bash
-cp .env.example .env
+Pada konfigurasi Docker utama, MariaDB mengimpor `docs/erd/educa.sql` dan menjalankan `database/migrations/002_fitur_pelajar.sql` saat volume database baru dibuat. SQL bootstrap tidak dijalankan ulang untuk volume yang sudah ada.
+
+## Menjalankan
+
+Jalankan perintah dari root proyek EDUCA:
+
+```powershell
 docker compose up -d --build
 ```
 
-Pada PowerShell, gunakan `Copy-Item .env.example .env` untuk membuat file konfigurasi jika file `.env` belum ada.
+API tersedia pada `http://localhost:8080/api`; phpMyAdmin tersedia pada `http://localhost:8082`. Endpoint pemeriksaan koneksi: `GET /api/health`.
 
-Periksa status container:
+## Forum diskusi
 
-```bash
-docker compose ps
-```
+`GET /api/forum/discussions` membaca diskusi, penulis, mata pelajaran, balasan, dan jumlah suka dari database. Endpoint tulis memerlukan sesi pelajar:
 
-Jalankan pemeriksaan database:
+- `POST /api/forum/discussions`
+- `POST /api/forum/discussions/{id}/replies`
+- `POST /api/forum/discussions/{id}/like`
 
-```bash
-MSYS_NO_PATHCONV=1 docker exec -it educa-webserver php /var/www/backend/setup.php
-```
+## PDF materi
 
-Jika pemeriksaan berhasil, backend sudah dapat terhubung dengan database.
+PDF disimpan sebagai file pada folder `Materi-12/` di root proyek. Backend memakai mount Docker `/var/www/materi` untuk menemukan file dan menyajikannya melalui endpoint PDF materi.
 
-### Alamat Aplikasi
+## Catatan konfigurasi
 
-| Layanan | Alamat |
-|---|---|
-| Aplikasi EDUCA | http://educa.test |
-| Pemeriksaan backend | http://educa.test/api/health |
-| API materi | http://educa.test/api/materials |
-| phpMyAdmin | http://localhost:8082 |
-
-Pastikan konfigurasi hosts Windows sudah memiliki:
-
-```text
-127.0.0.1 educa.test
-```
-
-## 3. Instalasi Database dari Kondisi Kosong
-
-Pada saat volume database masih kosong, Docker Compose otomatis mengimpor satu file SQL utama:
-
-```text
-docs/erd/educa.sql
-```
-
-File tersebut memuat struktur tabel dan data awal EDUCA, termasuk kolom `file_pdf`. Setelah `docker compose up -d --build`, jalankan pemeriksaan database menggunakan `backend/setup.php`.
-
-**Catatan:** Impor otomatis hanya terjadi ketika volume `educa-db-data` belum ada. Database aktif tidak akan ditimpa.
-
-Untuk database yang sudah ada, impor sekali `backend/database/migrations/002_fitur_pelajar.sql` melalui phpMyAdmin sebelum memakai fitur profil, bookmark, progres materi, catatan, dan forum.
-
-## 4. Pemeriksaan Database
-
-File `backend/setup.php` digunakan untuk memeriksa kesiapan database.
-
-Pemeriksaan meliputi:
-- Keberadaan tabel yang dibutuhkan.
-- Keberadaan kolom penting pada tabel `materi`.
-- Jumlah materi.
-- Jumlah mata pelajaran.
-- Jumlah pelajar.
-
-Skrip ini tidak menghapus atau mengubah data database.
-
-## 5. Pengembangan Frontend
-
-Jika ingin menjalankan frontend menggunakan server pengembangan Vite:
-
-```bash
-npm install
-npm run dev
-```
-
-Frontend mode pengembangan biasanya dapat diakses melalui:
-
-```text
-http://localhost:5173
-```
-
-## 6. Daftar API
-
-| Metode | Alamat | Isi yang dikirim |
-|---|---|---|
-| GET | /api/health | - |
-| POST | /api/register | nama, email, kata_sandi |
-| POST | /api/login | email, kata_sandi |
-| POST | /api/logout | {} |
-| GET | /api/me | - (wajib login) |
-| GET | /api/mapel | - |
-| GET | /api/materials | Filter opsional: ?mapel=Fisika&cari=magnet |
-| GET | /api/materials/{id} | - |
-| GET | /api/materials/{id}/pdf | - |
-| PUT | /api/user | Profil dan preferensi pengguna |
-| POST | /api/materials/{id}/open | complete, progress_percent |
-| POST | /api/materials/{id}/bookmark | - |
-| PATCH | /api/schedule/{id}/toggle | - |
-| POST | /api/practice/attempts | package_id, answers, flagged, duration_seconds |
-| POST | /api/forum/discussions | title, body, subject, level, tags |
-| POST | /api/forum/discussions/{id}/replies | body |
-| POST | /api/forum/discussions/{id}/like | - |
-| POST | /api/notes | title, subject, content |
-| PUT | /api/notes/{id} | title, subject, content |
-| DELETE | /api/notes/{id} | - |
-| POST | /api/notifications/read | - |
-
-Format respons berhasil:
-
-```json
-{"status":"ok","data":...}
-```
-
-Format respons gagal:
-
-```json
-{"status":"error","message":"..."}
-```
-
-## 7. Menambah API Baru
-
-1. Buat fungsi atau file baru di folder `src/`, misalnya `src/latihan.php`.
-2. Panggil `wajibLogin()` jika endpoint harus membutuhkan autentikasi.
-3. Daftarkan alamat endpoint di `public/index.php`.
-
-## 8. Konfigurasi Database
-
-Konfigurasi koneksi database disimpan melalui file `.env` di folder utama proyek.
-
-Pastikan konfigurasi host database menggunakan nama service Docker:
-
-```text
-DB_HOST=databaseserver
-DB_PORT=3306
-DB_NAME=educa
-```
-
-Jangan memasukkan password database asli ke README atau repository publik.
+Jangan commit `.env` karena berisi kredensial lokal. Jangan menghapus volume database untuk menerapkan perubahan SQL; perubahan pada database aktif perlu diimpor atau dimigrasikan secara terencana.

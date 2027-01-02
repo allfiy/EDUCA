@@ -1,6 +1,11 @@
 <template>
-  <div class="app-shell">
-    <AppSidebar :is-open="sidebarOpen" @close="sidebarOpen = false" />
+  <div class="app-shell" :class="{ 'sidebar-collapsed': sidebarCollapsed }">
+    <AppSidebar
+      :is-open="sidebarOpen"
+      :collapsed="sidebarCollapsed"
+      @close="sidebarOpen = false"
+      @toggle-collapsed="sidebarCollapsed = !sidebarCollapsed"
+    />
 
     <div class="main-wrapper">
       <AppHeader @toggle-sidebar="sidebarOpen = !sidebarOpen" />
@@ -28,6 +33,7 @@ import AppHeader from './AppHeader.vue';
 import { useEducaStore } from '@/stores/educaStore';
 
 const sidebarOpen = ref(false);
+const sidebarCollapsed = ref(false);
 const store = useEducaStore();
 const { state } = store;
 

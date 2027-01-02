@@ -5,7 +5,7 @@
     @click="$emit('close')"
   ></div>
 
-  <aside class="sidebar" :class="{ open: isOpen }" aria-label="Navigasi Utama EDUCA">
+  <aside class="sidebar" :class="{ open: isOpen, collapsed }" aria-label="Navigasi Utama EDUCA">
     <div>
       <div class="sidebar-brand">
         <div class="sidebar-brand-logo" aria-hidden="true">
@@ -30,6 +30,16 @@
           <h1>EDUCA</h1>
           <span>Academic Portal</span>
         </div>
+        <button
+          type="button"
+          class="sidebar-toggle"
+          :aria-label="collapsed ? 'Perbesar sidebar' : 'Ringkas sidebar'"
+          :title="collapsed ? 'Perbesar sidebar' : 'Ringkas sidebar'"
+          @click="$emit('toggle-collapsed')"
+        >
+          <ChevronRight v-if="collapsed" :size="18" />
+          <ChevronLeft v-else :size="18" />
+        </button>
       </div>
 
       <div class="sidebar-section-label">Menu Belajar</div>
@@ -41,6 +51,8 @@
           :to="item.to"
           class="sidebar-link"
           :class="{ active: isActive(item.to) }"
+          :title="collapsed ? item.label : undefined"
+          :aria-label="item.label"
           @click="$emit('close')"
         >
           <component :is="item.icon" :size="19" />
@@ -55,9 +67,11 @@
         type="button"
         class="btn btn-ghost btn-sm"
         style="width: 100%; margin-top: 8px;"
+        :title="collapsed ? 'Keluar' : undefined"
+        :aria-label="collapsed ? 'Keluar' : undefined"
         @click="keluar"
       >
-        <LogOut :size="16" /> Keluar
+        <LogOut :size="16" /><span class="sidebar-logout-label">Keluar</span>
       </button>
     </div>
   </aside>
@@ -70,7 +84,9 @@ import {
   BookOpen,
   ClipboardList,
   MessagesSquare,
-  LogOut
+  LogOut,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-vue-next';
 import { useEducaStore } from '@/stores/educaStore';
 
@@ -78,10 +94,14 @@ defineProps({
   isOpen: {
     type: Boolean,
     default: false
+  },
+  collapsed: {
+    type: Boolean,
+    default: false
   }
 });
 
-defineEmits(['close']);
+defineEmits(['close', 'toggle-collapsed']);
 
 const route = useRoute();
 const router = useRouter();
