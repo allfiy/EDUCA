@@ -44,7 +44,7 @@
                 @click="goTo('/latihan', { pkg: p.id })"
               >
                 <span>{{ p.title }}</span>
-                <span class="badge badge-amber">{{ p.difficulty }}</span>
+                <span class="badge badge-amber">{{ p.subject }}</span>
               </div>
             </div>
 
