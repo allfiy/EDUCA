@@ -1,30 +1,37 @@
-# EDUCA
+# EDUCA — Portal Belajar Digital
 
-EDUCA adalah portal belajar berbasis Vue 3, PHP Native, dan MariaDB. Proyek menyediakan pustaka materi, latihan, profil pelajar, dan forum diskusi. Aplikasi web berjalan bersama API PHP dan satu database MariaDB bernama `educa`.
+EDUCA adalah portal belajar digital yang membantu pelajar mengakses materi, latihan soal, dan forum diskusi dalam satu aplikasi. Materi tersedia dalam bentuk halaman belajar dan dokumen PDF.
+
+## Fitur
+
+- Pustaka materi berdasarkan mata pelajaran
+- Dokumen PDF untuk materi tertentu
+- Forum diskusi untuk bertanya dan berbagi jawaban
+- Profil dan pengaturan belajar pelajar
+- API backend untuk layanan aplikasi
 
 ## Teknologi
 
-- Frontend: Vue 3, Vite, dan `lucide-vue-next`
-- Backend: PHP Native dengan PDO
-- Database: MariaDB 11.4
-- Lingkungan lokal: Docker Compose dan phpMyAdmin
+- **Frontend:** Vue 3 dan Vite
+- **Backend:** PHP Native dan PDO
+- **Database:** MariaDB
+- **Lingkungan lokal:** Docker Compose dan phpMyAdmin
 
-## Menjalankan dengan Docker
+## Menjalankan EDUCA
 
-Pastikan Docker Desktop dan Docker Compose sudah berjalan. Dari direktori utama proyek, siapkan konfigurasi lokal bila file `.env` belum ada:
+Pastikan Docker Desktop dan Docker Compose sudah terpasang dan berjalan. Dari folder proyek, buat file konfigurasi lokal `.env` jika belum tersedia:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Sesuaikan password di `.env`, lalu jalankan:
+Isi nilai password lokal di `.env`, lalu jalankan aplikasi:
 
 ```powershell
 docker compose up -d --build
-docker compose ps
 ```
 
-Buka layanan berikut:
+Aplikasi dapat diakses melalui:
 
 | Layanan | Alamat |
 | --- | --- |
@@ -32,62 +39,47 @@ Buka layanan berikut:
 | phpMyAdmin | http://localhost:8082 |
 | MariaDB dari komputer host | `127.0.0.1:3307` |
 
-Aplikasi di dalam jaringan Docker menghubungi database melalui host `databaseserver` dan port `3306`. Kredensial database dibaca dari `.env`; jangan masukkan file `.env` ke Git.
+Jangan membagikan atau mengunggah `.env` karena file tersebut berisi konfigurasi lokal.
 
 ## Database
 
-Database utama hanya satu, bernama `educa`. Saat volume database masih kosong, Docker mengimpor `docs/erd/educa.sql`, kemudian menjalankan `backend/database/migrations/002_fitur_pelajar.sql` pada database yang sama.
+EDUCA menggunakan satu database MariaDB bernama `educa`. Ketika volume database dibuat pertama kali, Docker mengimpor `docs/erd/educa.sql` dan menjalankan migration `backend/database/migrations/002_fitur_pelajar.sql`.
 
-File SQL pada `/docker-entrypoint-initdb.d` hanya diproses saat MariaDB membuat data directory baru. Mengubah dump SQL tidak mengubah database yang sudah tersimpan di volume Docker. Untuk volume yang sudah ada, lakukan impor secara manual melalui phpMyAdmin setelah memastikan data yang diperlukan sudah dicadangkan.
+Docker hanya menjalankan berkas inisialisasi tersebut pada database yang masih kosong. Jika volume database sudah berisi data, perubahan pada berkas SQL tidak diterapkan otomatis. Untuk memperbarui database yang sudah berjalan, lakukan pencadangan terlebih dahulu lalu impor atau terapkan perubahan melalui prosedur database yang sesuai.
 
-Volume database bertahan setelah `docker compose down`. Perintah `docker compose down -v` menghapus volume dan seluruh data database; gunakan hanya bila memang ingin menghapus database lokal.
+Data database disimpan di volume Docker dan tetap tersedia setelah container dihentikan dengan `docker compose down`. Menghapus volume akan menghapus data database.
 
-## Frontend
+## Pengembangan frontend
 
-Untuk menjalankan Vite dalam mode pengembangan:
+Untuk menjalankan frontend menggunakan Vite:
 
 ```powershell
 npm ci
 npm run dev
 ```
 
-Server Vite berjalan di port `5173` dan meneruskan request `/api` ke webserver Docker pada port `8080`.
+Server pengembangan berjalan pada port `5173` dan meneruskan request API ke webserver lokal pada port `8080`.
 
-Docker menyajikan frontend dari `webserver/webfolder`. Untuk memperbarui berkas frontend yang digunakan Docker, buat build ke folder tersebut:
+Untuk memperbarui frontend yang disajikan Docker, buat build ke folder webserver:
 
 ```powershell
 npm run build -- --outDir webserver/webfolder
 ```
 
-Setelah build, muat ulang browser. Jika browser masih menampilkan tampilan lama, lakukan hard refresh dengan `Ctrl+F5`.
+## Backend
 
-## Backend dan API
+Backend memakai alur **Routes → Controllers → Services → Repositories → PDO**. Endpoint pemeriksaan layanan tersedia pada `GET /api/health`, sedangkan daftar diskusi forum tersedia pada `GET /api/forum/discussions`.
 
-Backend PHP berada di `backend/`. Alur request disusun sebagai berikut:
+Dokumentasi struktur dan tanggung jawab file backend tersedia di [`backend/README.md`](backend/README.md).
 
-```text
-Routes → Controllers → Services → Repositories → PDO
-```
+## Berkas PDF materi
 
-- `backend/public/index.php`: entry point HTTP
-- `backend/routes/`: pendaftaran endpoint
-- `backend/src/Controllers/`: penerjemah request dan response
-- `backend/src/Services/`: validasi dan aturan bisnis
-- `backend/src/Repositories/`: query database
-- `backend/database/`: dump, migration, dan skrip pemeliharaan
+Berkas PDF disimpan di folder `Materi-12/`. Backend menyajikannya sebagai berkas, sementara informasi materi dan lokasi file dikelola melalui database.
 
-Dokumentasi backend lebih lengkap ada di [`backend/README.md`](backend/README.md).
-
-Endpoint health: `GET /api/health`. Daftar diskusi forum dari database: `GET /api/forum/discussions`.
-
-## File PDF materi
-
-Berkas PDF materi disimpan sebagai file di `Materi-12/`, bukan sebagai isi blob di database. Docker memasang folder itu ke webserver agar backend dapat menyajikan PDF berdasarkan data materi.
-
-## Menghentikan layanan
+## Menghentikan aplikasi
 
 ```powershell
 docker compose down
 ```
 
-Perintah tersebut menghentikan container dan mempertahankan volume database.
+Perintah tersebut menghentikan container tanpa menghapus volume database.
