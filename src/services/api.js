@@ -155,16 +155,41 @@ export const educaApi = {
     }
   },
 
-  async submitAttempt(payload) {
+  async getPracticePackages() {
     try {
-      const res = await requestPhpApi('/practice/attempts', {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
-      return { fromBackend: true, data: res.data };
+      return (await requestPhpApi('/practice/packages')).data;
     } catch {
-      return { fromBackend: false };
+      return null;
     }
+  },
+
+  async getPracticeQuestions(packageId) {
+    try {
+      return (await requestPhpApi(`/practice/packages/${packageId}`)).data.questions;
+    } catch {
+      return null;
+    }
+  },
+
+  async getPracticeAttempts() {
+    try {
+      return (await requestPhpApi('/practice/attempts')).data;
+    } catch {
+      return null;
+    }
+  },
+
+  async getPracticeAttempt(attemptId) {
+    try {
+      return (await requestPhpApi(`/practice/attempts/${attemptId}`)).data;
+    } catch {
+      return null;
+    }
+  },
+
+  // Melempar error bila gagal, supaya jawaban pelajar tidak dianggap tersimpan.
+  submitAttempt(payload) {
+    return kirimAkun('/practice/attempts', payload);
   },
 
   async createDiscussion(payload) {

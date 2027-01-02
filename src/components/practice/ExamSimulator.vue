@@ -3,7 +3,7 @@
     <!-- Simulator Header Bar -->
     <div class="card sim-topbar">
       <div>
-        <span class="badge badge-blue">{{ pkg.jenjang }} • {{ pkg.subject_group }}</span>
+        <span class="badge badge-blue">{{ pkg.jenjang }} • {{ pkg.subject }}</span>
         <h2 style="font-size: 1.2rem; margin-top: 6px;">{{ pkg.title }}</h2>
       </div>
 
@@ -93,19 +93,48 @@
             </button>
           </div>
 
-          <p class="q-text">{{ currentQuestion.question_text }}</p>
+          <!-- HTML soal berasal dari database EDUCA (bukan masukan pengguna). -->
+          <div class="soal-html q-text" v-html="currentQuestion.question_html"></div>
+          <p v-if="currentQuestion.type === 'kompleks'" class="q-hint">Jawaban benar lebih dari satu. Pilih semua yang tepat.</p>
 
-          <div class="options-list">
+          <div v-if="currentQuestion.type === 'bs'" class="bs-wrap">
+            <table class="bs-table">
+              <thead>
+                <tr>
+                  <th>Pernyataan</th>
+                  <th>{{ currentQuestion.labels[0] }}</th>
+                  <th>{{ currentQuestion.labels[1] }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="opt in currentQuestion.options" :key="opt.id">
+                  <td class="soal-html" v-html="opt.text"></td>
+                  <td v-for="(nilai, i) in [true, false]" :key="i">
+                    <input
+                      type="radio"
+                      :name="'bs-' + opt.id"
+                      :checked="answers[currentQuestion.id]?.[opt.id] === nilai"
+                      :aria-label="currentQuestion.labels[i]"
+                      @change="setStatement(currentQuestion.id, opt.id, nilai)"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div v-else class="options-list">
             <button
-              v-for="opt in optionKeys"
-              :key="opt"
+              v-for="(opt, i) in currentQuestion.options"
+              :key="opt.id"
               type="button"
               class="option-btn"
-              :class="{ selected: answers[currentQuestion.id] === opt }"
-              @click="selectAnswer(currentQuestion.id, opt)"
+              :class="{ selected: isSelected(answers[currentQuestion.id], opt.id) }"
+              :aria-pressed="isSelected(answers[currentQuestion.id], opt.id)"
+              @click="selectAnswer(currentQuestion, opt.id)"
             >
-              <span class="option-letter">{{ opt }}</span>
-              <span class="option-label">{{ currentQuestion['option_' + opt.toLowerCase()] }}</span>
+              <span class="option-letter">{{ optionKeys[i] }}</span>
+              <span class="option-label soal-html" v-html="opt.text"></span>
             </button>
           </div>
 
@@ -162,7 +191,7 @@
             class="palette-num"
             :class="{
               active: idx === currentIndex,
-              answered: !!answers[q.id] && !flagged[q.id],
+              answered: isAnswered(q) && !flagged[q.id],
               flagged: !!flagged[q.id]
             }"
             @click="currentIndex = idx"
@@ -198,37 +227,45 @@
             <span class="badge badge-slate">No. {{ idx + 1 }}</span>
             <span class="badge badge-blue">{{ q.topic }}</span>
           </div>
-          <span
-            class="badge"
-            :class="getUserAnswer(q.id) === q.correct_option ? 'badge-green' : 'badge-red'"
-          >
-            {{
-              getUserAnswer(q.id) === q.correct_option
-                ? 'Jawaban Benar'
-                : getUserAnswer(q.id)
-                  ? `Jawaban Kamu: ${getUserAnswer(q.id)} (Kunci: ${q.correct_option})`
-                  : `Tidak Dijawab (Kunci: ${q.correct_option})`
-            }}
+          <span class="badge" :class="resultOf(q.id) === 'correct' ? 'badge-green' : 'badge-red'">
+            {{ { correct: 'Jawaban Benar', wrong: 'Jawaban Salah', blank: 'Tidak Dijawab' }[resultOf(q.id)] }}
           </span>
         </div>
 
-        <p style="font-weight: 600; margin-bottom: 12px;">{{ q.question_text }}</p>
+        <div class="soal-html" style="margin-bottom: 12px;" v-html="q.question_html"></div>
 
         <div class="review-options">
-          <div
-            v-for="opt in optionKeys"
-            :key="opt"
-            class="rev-opt"
-            :class="{
-              'is-correct': q.correct_option === opt,
-              'is-wrong': getUserAnswer(q.id) === opt && q.correct_option !== opt
-            }"
-          >
-            <strong>{{ opt }}.</strong> {{ q['option_' + opt.toLowerCase()] }}
-          </div>
+          <template v-if="q.type === 'bs'">
+            <div
+              v-for="opt in q.options"
+              :key="opt.id"
+              class="rev-opt"
+              :class="getUserAnswer(q.id)?.[opt.id] === opt.is_correct ? 'is-correct' : 'is-wrong'"
+            >
+              <span class="soal-html" v-html="opt.text"></span>
+              <div class="rev-note">
+                Kunci: <strong>{{ q.labels[opt.is_correct ? 0 : 1] }}</strong> • Jawabanmu:
+                <strong>{{ statementLabel(q, opt.id) }}</strong>
+              </div>
+            </div>
+          </template>
+          <template v-else>
+            <div
+              v-for="(opt, i) in q.options"
+              :key="opt.id"
+              class="rev-opt"
+              :class="{
+                'is-correct': opt.is_correct,
+                'is-wrong': !opt.is_correct && isSelected(getUserAnswer(q.id), opt.id)
+              }"
+            >
+              <strong>{{ optionKeys[i] }}.</strong> <span class="soal-html" v-html="opt.text"></span>
+              <span v-if="isSelected(getUserAnswer(q.id), opt.id)" class="rev-note"> (jawabanmu)</span>
+            </div>
+          </template>
         </div>
 
-        <div class="explanation-box">
+        <div v-if="q.explanation" class="explanation-box">
           <strong>Pembahasan:</strong>
           <p>{{ q.explanation }}</p>
         </div>
@@ -246,7 +283,7 @@
         </p>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
           <button type="button" class="btn btn-secondary" @click="showConfirmModal = false">Periksa Lagi</button>
-          <button type="button" class="btn btn-primary" @click="finishExam">Ya, Kumpulkan</button>
+          <button type="button" class="btn btn-primary" :disabled="submitting" @click="finishExam">Ya, Kumpulkan</button>
         </div>
       </div>
     </div>
@@ -270,7 +307,8 @@ import ScratchpadCanvas from './ScratchpadCanvas.vue';
 const props = defineProps({
   pkg: { type: Object, required: true },
   questions: { type: Array, required: true },
-  initialAttempt: { type: Object, default: null }
+  initialAttempt: { type: Object, default: null },
+  submitting: { type: Boolean, default: false }
 });
 
 const emit = defineEmits(['submit', 'exit', 'retry']);
@@ -289,7 +327,7 @@ const remainingSeconds = ref(totalSeconds);
 let timerHandle = null;
 
 const currentQuestion = computed(() => props.questions[currentIndex.value]);
-const answeredCount = computed(() => Object.keys(answers).filter((k) => answers[k]).length);
+const answeredCount = computed(() => props.questions.filter(isAnswered).length);
 const flaggedCount = computed(() => Object.keys(flagged).filter((k) => flagged[k]).length);
 const progressPercent = computed(() =>
   props.questions.length ? Math.round((answeredCount.value / props.questions.length) * 100) : 0
@@ -301,8 +339,28 @@ const formattedTimer = computed(() => {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 });
 
-function selectAnswer(qId, opt) {
-  answers[qId] = opt;
+function selectAnswer(question, optId) {
+  if (question.type !== 'kompleks') {
+    answers[question.id] = optId;
+    return;
+  }
+  const chosen = answers[question.id] || [];
+  answers[question.id] = chosen.includes(optId) ? chosen.filter((id) => id !== optId) : [...chosen, optId];
+}
+
+function setStatement(qId, optId, value) {
+  answers[qId] = { ...answers[qId], [optId]: value };
+}
+
+function isSelected(answer, optId) {
+  return Array.isArray(answer) ? answer.includes(optId) : answer === optId;
+}
+
+// Soal benar/salah dianggap terjawab jika semua pernyataannya sudah diisi.
+function isAnswered(question) {
+  const answer = answers[question.id];
+  if (question.type === 'bs') return !!answer && Object.keys(answer).length === question.options.length;
+  return Array.isArray(answer) ? answer.length > 0 : !!answer;
 }
 
 function toggleFlag(qId) {
@@ -313,23 +371,17 @@ function confirmSubmit() {
   showConfirmModal.value = true;
 }
 
-async function finishExam() {
+function finishExam() {
   showConfirmModal.value = false;
-  if (timerHandle) clearInterval(timerHandle);
-  const elapsed = Math.max(15, totalSeconds - remainingSeconds.value);
-  const res = await emit('submit', {
+  emit('submit', {
     packageId: props.pkg.id,
     answers: { ...answers },
-    flagged: { ...flagged },
-    durationSeconds: elapsed
+    durationSeconds: totalSeconds - remainingSeconds.value
   });
-  // parent passes back attempt via callback or sets mode
-  if (res && typeof res === 'object') {
-    attemptResult.value = res;
-  }
 }
 
 function setAttemptResult(res) {
+  if (timerHandle) clearInterval(timerHandle);
   attemptResult.value = res;
   mode.value = 'result';
 }
@@ -337,7 +389,16 @@ function setAttemptResult(res) {
 defineExpose({ setAttemptResult });
 
 function getUserAnswer(qId) {
-  return attemptResult.value?.answers?.[qId] || answers[qId] || null;
+  return attemptResult.value?.answers?.[qId] ?? null;
+}
+
+function resultOf(qId) {
+  return attemptResult.value?.results?.[qId] || 'blank';
+}
+
+function statementLabel(question, optId) {
+  const value = getUserAnswer(question.id)?.[optId];
+  return value === undefined ? 'belum diisi' : question.labels[value ? 0 : 1];
 }
 
 function formatDuration(sec) {
@@ -352,6 +413,7 @@ onMounted(() => {
       if (remainingSeconds.value > 0) {
         remainingSeconds.value -= 1;
       } else {
+        clearInterval(timerHandle);
         finishExam();
       }
     }, 1000);
@@ -425,10 +487,57 @@ onBeforeUnmount(() => {
 }
 
 .q-text {
-  font-size: 1.02rem;
-  font-weight: 600;
+  font-size: 1rem;
   line-height: 1.65;
   margin-bottom: 20px;
+}
+
+.q-text {
+  font-weight: 400;
+}
+
+.q-hint {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin: -8px 0 14px;
+}
+
+.bs-wrap {
+  overflow-x: auto;
+}
+
+.bs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.bs-table th,
+.bs-table td {
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.bs-table th {
+  background: var(--accent-primary-soft);
+  font-size: 0.82rem;
+}
+
+.bs-table th:first-child,
+.bs-table td:first-child {
+  text-align: left;
+}
+
+.bs-table input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-primary);
+}
+
+.rev-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }
 
 .options-list {
@@ -651,4 +760,21 @@ onBeforeUnmount(() => {
     position: static;
   }
 }
+</style>
+
+<style>
+/* Isi soal dari database: tabel data, pecahan, matriks, lambang inti, dan gambar. */
+.soal-html p { margin: 0 0 10px; }
+.soal-html .tanya { font-weight: 700; }
+.soal-html .stimulus { margin-bottom: 14px; }
+.soal-html .box { background: var(--accent-primary-soft); border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-weight: 600; }
+.soal-html table.d { border-collapse: collapse; margin: 10px 0; font-size: 0.9em; display: block; overflow-x: auto; }
+.soal-html table.d th, .soal-html table.d td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+.soal-html table.d th { background: var(--accent-primary-soft); }
+.soal-html .fig { background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; margin: 10px 0; width: fit-content; max-width: 100%; }
+.soal-html .fig svg { display: block; max-width: 100%; height: auto; }
+.soal-html .f { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: 0.88em; line-height: 1.3; margin: 0 3px; }
+.soal-html .f span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.soal-html .f span + span { padding: 0 3px; }
+.soal-html .nu { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: right; font-size: 0.7em; line-height: 1.15; margin-right: 1px; }
 </style>

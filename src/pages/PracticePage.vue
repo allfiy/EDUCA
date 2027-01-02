@@ -7,6 +7,7 @@
       :key="simulatorKey"
       :pkg="activePackage"
       :questions="activeQuestions"
+      :submitting="submitting"
       :initial-attempt="reviewAttempt"
       @submit="handleSubmitAttempt"
       @exit="closeSimulator"
@@ -89,7 +90,7 @@
         <div class="section-head" style="margin-bottom: 14px;">
           <div>
             <h3>Katalog Paket Latihan</h3>
-            <p class="section-desc">Pilih paket latihan kelas 12 berdasarkan mata pelajaran dan tingkat kesulitan</p>
+            <p class="section-desc">Pilih paket latihan kelas 12 berdasarkan materi dan mata pelajaran</p>
           </div>
         </div>
 
@@ -109,35 +110,23 @@
             <option value="Semua">Semua Jenjang</option>
             <option value="SMA Kelas 12">SMA Kelas 12</option>
             <option value="Persiapan TKA">Persiapan TKA</option>
-            <option value="Keterampilan Umum">Materi Pendukung</option>
           </select>
 
-          <select v-model="filterRumpun" class="select" aria-label="Filter rumpun mata pelajaran">
-            <option value="Semua">Semua Rumpun</option>
-            <option value="Literasi & Penalaran">Literasi &amp; Penalaran</option>
-            <option value="Matematika &amp; Sains">Matematika &amp; Sains</option>
-            <option value="Keterampilan Umum">Keterampilan Umum</option>
-          </select>
-
-          <select v-model="filterDifficulty" class="select" aria-label="Filter kesulitan">
-            <option value="Semua">Semua Kesulitan</option>
-            <option value="Mudah">Mudah</option>
-            <option value="Sedang">Sedang</option>
-            <option value="Sulit">Sulit</option>
-            <option value="HOTS">HOTS</option>
+          <select v-model="filterMapel" class="select" aria-label="Filter mata pelajaran">
+            <option value="Semua">Semua Mata Pelajaran</option>
+            <option v-for="mapel in daftarMapel" :key="mapel" :value="mapel">{{ mapel }}</option>
           </select>
         </div>
+
+        <p v-if="!filteredPackages.length" class="section-desc">
+          {{ state.practicePackages.length ? 'Tidak ada paket yang cocok dengan pencarianmu.' : 'Paket latihan belum tersedia.' }}
+        </p>
 
         <div class="packages-grid">
           <div v-for="pkg in filteredPackages" :key="pkg.id" class="pkg-card">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-              <span class="badge badge-blue">{{ pkg.jenjang }}</span>
-              <span
-                class="badge"
-                :class="pkg.difficulty === 'Mudah' ? 'badge-green' : pkg.difficulty === 'Sedang' ? 'badge-amber' : 'badge-red'"
-              >
-                {{ pkg.difficulty }}
-              </span>
+              <span class="badge badge-blue">{{ pkg.subject }}</span>
+              <span class="badge badge-slate">{{ pkg.jenjang }}</span>
             </div>
 
             <h4>{{ pkg.title }}</h4>
@@ -147,13 +136,11 @@
               <span>{{ pkg.question_count }} Soal</span>
               <span>•</span>
               <span>{{ pkg.duration_minutes }} Menit</span>
-              <span>•</span>
-              <span>{{ pkg.subject_group }}</span>
             </div>
 
-            <button type="button" class="btn btn-primary btn-sm" style="width: 100%;" @click="startPackage(pkg)">
+            <button type="button" class="btn btn-primary btn-sm" style="width: 100%;" :disabled="loadingId === pkg.id" @click="startPackage(pkg)">
               <Play :size="14" />
-              Mulai Simulasi
+              {{ loadingId === pkg.id ? 'Memuat soal...' : 'Mulai Latihan' }}
             </button>
           </div>
         </div>
@@ -181,13 +168,16 @@
               </tr>
             </thead>
             <tbody>
+              <tr v-if="!state.quizAttempts.length">
+                <td colspan="6">{{ state.isLoggedIn ? 'Belum ada latihan yang diselesaikan.' : 'Masuk untuk melihat riwayat latihanmu.' }}</td>
+              </tr>
               <tr v-for="att in state.quizAttempts" :key="att.id">
                 <td>
                   <strong>{{ att.package_title }}</strong>
-                  <div style="font-size: 0.76rem; color: var(--text-muted);">{{ att.jenjang }} • {{ att.difficulty }}</div>
+                  <div style="font-size: 0.76rem; color: var(--text-muted);">{{ att.subject }} • {{ att.jenjang }}</div>
                 </td>
                 <td>{{ formatDate(att.completed_at) }}</td>
-                <td>{{ att.correct_count }} Benar / {{ att.wrong_count }} Salah</td>
+                <td>{{ att.correct_count }} Benar / {{ att.wrong_count }} Salah<span v-if="att.blank_count"> / {{ att.blank_count }} Kosong</span></td>
                 <td>{{ att.accuracy }}%</td>
                 <td>
                   <span class="badge" :class="att.score >= 80 ? 'badge-green' : 'badge-blue'">
@@ -253,8 +243,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { ref, computed, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import {
   ClipboardCheck,
   BarChart3,
@@ -272,13 +262,15 @@ import ExamSimulator from '@/components/practice/ExamSimulator.vue';
 import { useEducaStore } from '@/stores/educaStore';
 
 const route = useRoute();
+const router = useRouter();
 const store = useEducaStore();
 const { state, stats } = store;
 
 const searchQuery = ref('');
 const filterJenjang = ref('Semua');
-const filterRumpun = ref('Semua');
-const filterDifficulty = ref('Semua');
+const filterMapel = ref('Semua');
+const loadingId = ref(null);
+const submitting = ref(false);
 const showBlueprint = ref(false);
 
 const activePackage = ref(null);
@@ -288,7 +280,10 @@ const simRef = ref(null);
 
 const tryoutAkbar = computed(() => state.practicePackages.find((p) => p.is_featured_tryout));
 
+const daftarMapel = computed(() => [...new Set(state.practicePackages.map((p) => p.subject))]);
+
 const activeQuestions = computed(() => {
+  if (reviewAttempt.value) return reviewAttempt.value.questions;
   if (!activePackage.value) return [];
   return state.questionsByPackage[activePackage.value.id] || [];
 });
@@ -296,8 +291,7 @@ const activeQuestions = computed(() => {
 const filteredPackages = computed(() => {
   return state.practicePackages.filter((p) => {
     if (filterJenjang.value !== 'Semua' && p.jenjang !== filterJenjang.value) return false;
-    if (filterRumpun.value !== 'Semua' && p.subject_group !== filterRumpun.value) return false;
-    if (filterDifficulty.value !== 'Semua' && p.difficulty !== filterDifficulty.value) return false;
+    if (filterMapel.value !== 'Semua' && p.subject !== filterMapel.value) return false;
     const q = searchQuery.value.trim().toLowerCase();
     if (q && !p.title.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q)) {
       return false;
@@ -306,24 +300,48 @@ const filteredPackages = computed(() => {
   });
 });
 
-function startPackage(pkg) {
+async function startPackage(pkg) {
+  if (loadingId.value) return;
+  if (!state.isLoggedIn) {
+    store.showToast('Masuk dulu supaya nilai latihanmu tersimpan');
+    router.push('/login');
+    return;
+  }
+  loadingId.value = pkg.id;
+  const questions = await store.loadPracticeQuestions(pkg.id);
+  loadingId.value = null;
+  if (!questions?.length) {
+    store.showToast('Soal belum bisa dimuat. Coba lagi.');
+    return;
+  }
   reviewAttempt.value = null;
   activePackage.value = pkg;
   simulatorKey.value += 1;
 }
 
-function openAttemptReview(attempt) {
+async function openAttemptReview(attempt) {
   const pkg = state.practicePackages.find((p) => p.id === attempt.package_id);
-  if (!pkg) return;
-  reviewAttempt.value = attempt;
+  const detail = pkg && (await store.getQuizAttemptReview(attempt.id));
+  if (!detail) {
+    store.showToast('Pembahasan belum bisa dimuat. Coba lagi.');
+    return;
+  }
+  reviewAttempt.value = detail;
   activePackage.value = pkg;
   simulatorKey.value += 1;
 }
 
 async function handleSubmitAttempt(payload) {
-  const result = await store.submitQuizAttempt(payload);
-  if (simRef.value) {
-    simRef.value.setAttemptResult(result);
+  if (submitting.value) return;
+  submitting.value = true;
+  try {
+    const result = await store.submitQuizAttempt(payload);
+    reviewAttempt.value = result;
+    simRef.value?.setAttemptResult(result);
+  } catch (error) {
+    store.showToast(`Jawaban belum terkirim: ${error.message}`);
+  } finally {
+    submitting.value = false;
   }
 }
 
@@ -340,13 +358,19 @@ function formatDate(iso) {
   });
 }
 
-onMounted(() => {
-  const pkgId = Number(route.query.pkg);
-  if (pkgId) {
-    const found = state.practicePackages.find((p) => p.id === pkgId);
-    if (found) startPackage(found);
-  }
-});
+// Paket dimuat dari server, jadi ?pkg=... dibuka setelah datanya tersedia.
+watch(
+  () => [route.query.pkg, state.practicePackages.length],
+  ([pkg, jumlah]) => {
+    if (!pkg || !jumlah) return;
+    const found = state.practicePackages.find((p) => p.id === Number(pkg));
+    if (!found) return;
+    filterJenjang.value = 'Semua';
+    filterMapel.value = 'Semua';
+    searchQuery.value = found.title;
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>
@@ -438,7 +462,7 @@ onMounted(() => {
 
 .catalog-filters {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr;
   gap: 12px;
   margin-bottom: 18px;
 }

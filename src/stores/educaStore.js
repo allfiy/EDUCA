@@ -44,8 +44,16 @@ export function useEducaStore() {
   async function initBackendCheck() {
     state.backendConnected = await educaApi.checkBackendHealth();
     if (!state.backendConnected) return;
-    const [user] = await Promise.all([educaApi.getMe(), loadMaterials(), loadDiscussions()]);
-    if (user) setLoggedInUser(user);
+    const [user] = await Promise.all([
+      educaApi.getMe(),
+      loadMaterials(),
+      loadDiscussions(),
+      loadPracticePackages()
+    ]);
+    if (user) {
+      setLoggedInUser(user);
+      await loadPracticeAttempts();
+    }
   }
 
   async function loadDiscussions() {
@@ -53,6 +61,22 @@ export function useEducaStore() {
     if (!discussions) return;
     state.discussions = discussions;
     persist();
+  }
+
+  async function loadPracticePackages() {
+    const packages = await educaApi.getPracticePackages();
+    if (packages) state.practicePackages = packages;
+  }
+
+  async function loadPracticeAttempts() {
+    const attempts = await educaApi.getPracticeAttempts();
+    if (attempts) state.quizAttempts = attempts;
+  }
+
+  async function loadPracticeQuestions(packageId) {
+    const questions = await educaApi.getPracticeQuestions(packageId);
+    if (questions) state.questionsByPackage[packageId] = questions;
+    return questions;
   }
 
   function setLoggedInUser({ id, name, email }) {
@@ -67,15 +91,18 @@ export function useEducaStore() {
 
   async function login(email, kataSandi) {
     setLoggedInUser(await educaApi.login(email, kataSandi));
+    await loadPracticeAttempts();
   }
 
   async function register(nama, email, kataSandi) {
     setLoggedInUser(await educaApi.register(nama, email, kataSandi));
+    state.quizAttempts = [];
   }
 
   async function logout() {
     await educaApi.logout();
     state.isLoggedIn = false;
+    state.quizAttempts = [];
   }
 
   async function loadMaterials() {
@@ -174,55 +201,22 @@ export function useEducaStore() {
     showToast(mat.is_bookmarked ? 'Ditambahkan ke Bookmark' : 'Dihapus dari Bookmark');
   }
 
-  async function submitQuizAttempt({ packageId, answers, flagged, durationSeconds }) {
-    const pkg = state.practicePackages.find((p) => p.id === packageId);
-    const questions = state.questionsByPackage[packageId] || [];
-    let correct = 0;
-    let wrong = 0;
-    let blank = 0;
-
-    questions.forEach((q) => {
-      const sel = answers[q.id];
-      if (!sel) blank += 1;
-      else if (sel === q.correct_option) correct += 1;
-      else wrong += 1;
-    });
-
-    const total = questions.length || 1;
-    const accuracy = Math.round((correct / total) * 100);
-    const score = accuracy;
-
-    const attempt = {
-      id: Date.now(),
-      package_id: packageId,
-      package_title: pkg?.title || 'Paket Latihan',
-      jenjang: pkg?.jenjang || 'Persiapan TKA',
-      subject_group: pkg?.subject_group || 'Umum',
-      difficulty: pkg?.difficulty || 'Sedang',
-      score,
-      accuracy,
-      correct_count: correct,
-      wrong_count: wrong,
-      blank_count: blank,
-      duration_seconds: durationSeconds,
-      completed_at: new Date().toISOString(),
-      answers: { ...answers },
-      flagged: { ...flagged }
-    };
-
-    state.quizAttempts.unshift(attempt);
-    state.user.daily_completed_minutes += Math.max(10, Math.round(durationSeconds / 60));
-    persist();
-
-    await educaApi.submitAttempt({
+  // Penilaian dilakukan di server; kunci jawaban baru dikirim setelah jawaban dikumpulkan.
+  async function submitQuizAttempt({ packageId, answers, durationSeconds }) {
+    const attempt = await educaApi.submitAttempt({
       package_id: packageId,
       answers,
-      flagged,
       duration_seconds: durationSeconds
     });
-
-    showToast(`Simulasi selesai! Skor ${score}`);
+    state.quizAttempts.unshift(attempt);
+    state.user.daily_completed_minutes += Math.round(durationSeconds / 60);
+    persist();
+    showToast(`Latihan selesai! Skor ${attempt.score}`);
     return attempt;
+  }
+
+  async function getQuizAttemptReview(attemptId) {
+    return educaApi.getPracticeAttempt(attemptId);
   }
 
   async function createDiscussion({ title, body, subject, level, tags }) {
@@ -374,7 +368,7 @@ export function useEducaStore() {
         .filter((m) => m.title.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q))
         .slice(0, 4),
       packages: state.practicePackages
-        .filter((p) => p.title.toLowerCase().includes(q) || p.subject_group.toLowerCase().includes(q))
+        .filter((p) => p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q))
         .slice(0, 4),
       discussions: state.discussions
         .filter((d) => d.title.toLowerCase().includes(q) || d.subject.toLowerCase().includes(q))
@@ -401,7 +395,10 @@ export function useEducaStore() {
     openMaterial,
     completeMaterial,
     toggleBookmark,
+    loadPracticePackages,
+    loadPracticeQuestions,
     submitQuizAttempt,
+    getQuizAttemptReview,
     createDiscussion,
     addDiscussionReply,
     toggleDiscussionLike,

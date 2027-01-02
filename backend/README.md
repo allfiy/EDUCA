@@ -46,6 +46,23 @@ API tersedia pada `http://localhost:8080/api`; phpMyAdmin tersedia pada `http://
 - `POST /api/forum/discussions/{id}/replies`
 - `POST /api/forum/discussions/{id}/like`
 
+## Latihan soal
+
+Paket latihan disimpan di tabel `latihan_soal`, `pertanyaan`, dan `pilihan_jawaban`. Isinya berasal dari `database/migrations/003_latihan_soal.sql`, yang aman dijalankan berulang. Kolom `pertanyaan.tipe` berisi `pg` (pilihan ganda), `kompleks` (jawaban lebih dari satu), atau `bs` (benar/salah per pernyataan).
+
+- `GET /api/practice/packages`: daftar paket
+- `GET /api/practice/packages/{id}`: soal tanpa kunci jawaban
+- `POST /api/practice/attempts`: kumpulkan jawaban; server menilai lalu mengirim kunci dan pembahasan (perlu login)
+- `GET /api/practice/attempts` dan `GET /api/practice/attempts/{id}`: riwayat dan pembahasan milik pelajar (perlu login)
+
+Teks soal dan pilihan ditampilkan sebagai HTML, jadi isinya hanya boleh berasal dari tim EDUCA, bukan masukan pengguna.
+
+Untuk database yang sudah berjalan:
+
+```sh
+docker exec -i databaseserver sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" educa' < backend/database/migrations/003_latihan_soal.sql
+```
+
 ## PDF materi
 
 PDF disimpan sebagai file pada folder `Materi-12/` di root proyek. Backend memakai mount Docker `/var/www/materi` untuk menemukan file dan menyajikannya melalui endpoint PDF materi.
